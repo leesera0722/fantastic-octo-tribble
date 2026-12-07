@@ -23,7 +23,7 @@ header p{margin:0;opacity:.95}
 .qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
 .qnum{font-weight:800;color:var(--primary)}
 .tag{font-size:12px;color:var(--muted);background:#f0f1fa;padding:5px 10px;border-radius:99px}
-.question{font-size:18px;font-weight:750;white-space:pre-line;margin:0 0 17px}
+.question{font-size:18px;font-weight:750;white-space:pre-line;margin:0 0 17px;line-height:1.85}.question u{text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--primary)}
 .options{display:grid;gap:10px}
 .option{display:flex;align-items:flex-start;gap:11px;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;cursor:pointer;transition:.15s}
 .option:hover{border-color:#a7ace8;background:#fafaff}
@@ -81,7 +81,7 @@ footer{text-align:center;color:#85889b;font-size:12px;margin-top:25px}
 </div>
 <script>
 const questions = [
-{type:"어휘",q:"다음 빈칸에 들어갈 가장 알맞은 말을 고르십시오.\n회의가 길어지는 바람에 약속 시간에 ________ 못했다.",opts:["맞추지","늦추지","참여하지","도착하지"],a:[3],hint:"약속 장소에 시간 안에 가는 상황입니다.",why:["시간을 지키지 못했다는 의미에는 맞지만, 이 문장에서는 약속 시간에 도착하는 상황을 나타내는 말이 알맞습니다.","늦추다는 시간이나 속도를 뒤로 미룬다는 의미로 문맥에 맞지 않습니다.","참여하지 못하다는 참석하지 못했다는 뜻으로, 약속 시간에 사용할 표현으로는 부자연스럽습니다.","도착하지 못했다는 표현은 약속 시간에 도달하지 못했다는 뜻으로 자연스럽습니다."]},
+{type:"어휘",q:"다음 문장의 빈칸에 들어갈 가장 알맞은 말을 고르십시오.\\n회의가 길어지는 바람에 약속 장소에 제시간에 ________.",opts:["도착할 수 있었다","도착하지 못했다","도착하고 싶었다","도착한 적이 있다"],a:[1],hint:"회의가 길어져 약속 장소에 제시간에 가지 못한 상황입니다.",why:["제시간에 갈 수 있었다는 뜻으로, 회의가 길어진 상황과 맞지 않습니다.","제시간에 약속 장소에 가지 못했다는 뜻으로 문맥에 알맞습니다.","가고 싶은 마음을 나타내므로 실제 상황을 설명하지 못합니다.","과거의 경험을 나타내므로 문맥에 맞지 않습니다."]},
 {type:"어휘",q:"다음 밑줄 친 표현과 의미가 가장 비슷한 것을 고르십시오.\n그 사람은 어려운 상황에서도 좀처럼 포기하지 않는다.",opts:["쉽게 포기하지 않는다","자주 포기한다","갑자기 포기한다","이미 포기했다"],a:[0],hint:"좀처럼은 어떤 일이 쉽게 일어나지 않을 때 사용하는 표현입니다.",why:["좀처럼 ~않다는 어떤 행동을 쉽게 하지 않는다는 의미입니다.","자주 포기한다는 행동의 빈도가 높다는 뜻으로 반대입니다.","갑자기는 예상하지 못한 순간을 뜻합니다.","이미 포기했다는 과거의 완료된 행동을 나타냅니다."]},
 {type:"문법",q:"다음 빈칸에 들어갈 가장 알맞은 문법을 고르십시오.\n비가 많이 왔________ 경기가 취소되지는 않았다.",opts:["는데도","으니까","으면서","으려고"],a:[0],hint:"앞의 상황과 뒤의 결과가 서로 반대되는 관계입니다.",why:["는데도는 앞의 상황과 반대되는 결과가 나타날 때 사용합니다.","으니까는 이유나 근거를 나타내므로 문맥에 맞지 않습니다.","으면서는 두 동작이나 상태가 동시에 일어남을 나타냅니다.","으려고는 의도나 목적을 나타내므로 문맥에 맞지 않습니다."]},
 {type:"문법 · OX",q:"한국어의 연결 어미 '-기 때문에'는 일반적으로 이유나 원인을 나타낸다.",opts:["맞다","틀리다"],a:[0],hint:"어떤 일이 일어난 까닭을 설명할 때 사용하는 표현을 생각해 보세요.",why:["'-기 때문에'는 어떤 행동이나 상태가 일어나는 이유를 나타내는 표현입니다.","이 표현은 이유나 원인을 나타내므로 맞는 설명입니다."]},
@@ -101,7 +101,7 @@ function render(){
   const card=document.createElement('section');card.className='card';
   const top=document.createElement('div');top.className='qtop';
   top.innerHTML=`<span class="qnum">문제 ${i+1}</span><span class="tag">${item.type}</span>`;
-  const q=document.createElement('p');q.className='question';q.textContent=item.q;
+  const q=document.createElement('p');q.className='question';if(item.qHtml)q.innerHTML=item.qHtml;else q.textContent=item.q;
   const opts=document.createElement('div');opts.className='options';
   item.opts.forEach((label,j)=>{
    const chosen=answers[i] && answers[i].includes(j);
