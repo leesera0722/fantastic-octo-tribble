@@ -62,6 +62,21 @@ footer{text-align:center;color:#85889b;font-size:12px;margin-top:25px}
   <p>어휘 · 문법 · 읽기 영역을 확인해 보세요!</p>
   <div class="stats"><span class="pill">총 10문제</span><span class="pill">3~4급 수준</span><span class="pill">정답 확인 및 해설 제공</span></div>
 </header>
+
+<section class="card" id="idiomStudySection">
+ <h2 style="margin:0 0 6px;color:var(--primary)">관용어 단어장</h2>
+ <p class="small" style="margin:0 0 14px">TOPIK 3~4급에서 자주 만나는 관용 표현 10개를 익혀 보세요.</p>
+ <div id="idiomList" style="display:grid;gap:10px"></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+  <button class="primary" type="button" onclick="startIdiomTest()">관용어 테스트 시작</button>
+ </div>
+ <div id="idiomTest" style="display:none;margin-top:18px">
+  <div id="idiomQuestions"></div>
+  <button class="primary" type="button" id="idiomSubmit" onclick="gradeIdiomTest()">채점하기</button>
+  <div id="idiomResult" aria-live="polite"></div>
+ </div>
+</section>
+
 <div class="progressbox">
   <div style="display:flex;justify-content:space-between;gap:10px"><strong id="progressText">0 / 10 완료</strong><span class="small" id="answeredText">정답을 선택해 주세요.</span></div>
   <div class="progressline"><div class="progressfill" id="progressFill"></div></div>
@@ -156,6 +171,75 @@ function restartQuiz(){
  document.getElementById('resetBtn').style.display='inline-block';
  render();window.scrollTo({top:0,behavior:'smooth'});
 }
+
+const idioms = [
+ {word:"발을 맞추다",meaning:"여럿이 함께 행동하거나 일할 때 서로의 방식이나 속도를 조화롭게 맞추다.",example:"우리 팀은 서로 발을 맞추어 행사를 준비했다."},
+ {word:"손을 잡다",meaning:"서로 힘을 합치거나 협력하다.",example:"두 회사는 새로운 사업을 위해 손을 잡았다."},
+ {word:"귀를 기울이다",meaning:"다른 사람의 말을 주의 깊게 듣다.",example:"선생님은 학생들의 의견에 귀를 기울였다."},
+ {word:"눈이 높다",meaning:"무엇을 선택하거나 평가하는 기준이 높다.",example:"그는 눈이 높아서 물건을 쉽게 고르지 않는다."},
+ {word:"입이 무겁다",meaning:"비밀이나 다른 사람의 이야기를 쉽게 말하지 않다.",example:"민지는 입이 무거워서 비밀을 잘 지킨다."},
+ {word:"마음을 먹다",meaning:"어떤 일을 하기로 결심하다.",example:"나는 올해부터 매일 한국어를 공부하기로 마음을 먹었다."},
+ {word:"한배를 타다",meaning:"같은 처지나 운명에 놓여 함께 행동하게 되다.",example:"우리는 같은 목표를 가진 동료로서 한배를 탔다."},
+ {word:"손을 놓다",meaning:"하던 일을 그만두거나 더 이상 관여하지 않다.",example:"그는 어려움이 있어도 연구에서 손을 놓지 않았다."},
+ {word:"발 벗고 나서다",meaning:"어떤 일을 적극적으로 돕거나 해결하려고 나서다.",example:"주민들은 마을을 깨끗하게 만들기 위해 발 벗고 나섰다."},
+ {word:"가슴이 뭉클하다",meaning:"감동이나 고마움 등으로 마음이 벅차오르다.",example:"졸업식에서 친구들의 편지를 읽으니 가슴이 뭉클했다."}
+];
+const idiomQuiz = [
+ {q:"팀원들이 서로 속도를 맞추어 함께 일했다.",a:"발을 맞추다",opts:["발을 맞추다","눈이 높다","입이 무겁다","손을 놓다"],why:"‘발을 맞추다’는 서로 행동이나 속도를 조화롭게 맞춘다는 뜻입니다."},
+ {q:"다른 사람의 의견을 주의 깊게 들었다.",a:"귀를 기울이다",opts:["손을 잡다","귀를 기울이다","한배를 타다","마음을 먹다"],why:"‘귀를 기울이다’는 다른 사람의 말을 주의 깊게 듣는다는 뜻입니다."},
+ {q:"그 친구는 비밀을 절대 다른 사람에게 말하지 않는다.",a:"입이 무겁다",opts:["눈이 높다","발 벗고 나서다","입이 무겁다","가슴이 뭉클하다"],why:"‘입이 무겁다’는 비밀이나 이야기를 쉽게 말하지 않는다는 뜻입니다."},
+ {q:"나는 올해 꼭 한국어 시험에 합격하기로 결심했다.",a:"마음을 먹다",opts:["손을 놓다","마음을 먹다","손을 잡다","발을 맞추다"],why:"‘마음을 먹다’는 어떤 일을 하기로 결심한다는 뜻입니다."},
+ {q:"어려운 이웃을 돕기 위해 주민들이 적극적으로 나섰다.",a:"발 벗고 나서다",opts:["한배를 타다","눈이 높다","발 벗고 나서다","귀를 기울이다"],why:"‘발 벗고 나서다’는 어떤 일을 적극적으로 돕거나 해결하려고 나선다는 뜻입니다."}
+];
+let idiomAnswers = Array(idiomQuiz.length).fill(null);
+let idiomGraded = false;
+function renderIdioms(){
+ const list=document.getElementById('idiomList');
+ list.innerHTML='';
+ idioms.forEach((item,i)=>{
+  const card=document.createElement('div');
+  card.style.cssText='border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fafaff';
+  card.innerHTML='<strong style="color:var(--primary)">'+(i+1)+'. '+item.word+'</strong><div style="margin-top:4px">'+item.meaning+'</div><div class="small" style="margin-top:5px">예문: '+item.example+'</div>';
+  list.append(card);
+ });
+}
+function startIdiomTest(){
+ idiomAnswers=Array(idiomQuiz.length).fill(null);idiomGraded=false;
+ document.getElementById('idiomTest').style.display='block';
+ document.getElementById('idiomResult').innerHTML='';
+ document.getElementById('idiomSubmit').style.display='inline-block';
+ const area=document.getElementById('idiomQuestions');area.innerHTML='';
+ idiomQuiz.forEach((item,i)=>{
+  const card=document.createElement('div');card.className='card';card.style.boxShadow='none';
+  const title=document.createElement('p');title.style.fontWeight='750';title.textContent='문제 '+(i+1)+'. '+item.q;card.append(title);
+  item.opts.forEach((opt,j)=>{
+   const label=document.createElement('label');label.className='option';label.style.marginBottom='8px';
+   const radio=document.createElement('input');radio.type='radio';radio.name='idiomQ'+i;radio.value=opt;
+   radio.addEventListener('change',()=>{idiomAnswers[i]=opt});
+   const span=document.createElement('span');span.textContent=String.fromCharCode(65+j)+'. '+opt;
+   label.append(radio,span);card.append(label);
+  });
+  area.append(card);
+ });
+ document.getElementById('idiomTest').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function gradeIdiomTest(){
+ if(idiomGraded)return;
+ const missing=idiomAnswers.filter(x=>x===null).length;
+ if(missing){alert('아직 답하지 않은 문제가 '+missing+'개 있어요.');return;}
+ idiomGraded=true;let score=0;const result=document.getElementById('idiomResult');
+ result.innerHTML='';
+ idiomQuiz.forEach((item,i)=>{
+  const correct=idiomAnswers[i]===item.a;if(correct)score++;
+  const p=document.createElement('p');p.style.cssText='padding:10px 12px;border-radius:10px;background:'+(correct?'#effaf4':'#fff3f3')+';margin:9px 0';
+  p.textContent='문제 '+(i+1)+': '+(correct?'정답':'오답')+' · 정답: '+item.a+' — '+item.why;
+  result.append(p);
+ });
+ const total=document.createElement('h3');total.style.color='var(--primary)';total.textContent='관용어 테스트 결과: '+score+' / '+idiomQuiz.length+'점';result.prepend(total);
+ document.getElementById('idiomSubmit').style.display='none';
+}
+renderIdioms();
+
 render();
 </script>
 </body>
