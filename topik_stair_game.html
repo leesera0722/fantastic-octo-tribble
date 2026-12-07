@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff0f6"><title>세라쌤 TOPIK 계단왕</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#fff1f6,#eef1ff);font-family:system-ui,"Noto Sans KR",sans-serif;color:#493844}.wrap{max-width:680px;margin:auto;padding:18px 14px 42px}.hero,.panel{background:#fff;border:1px solid #f2dce8;border-radius:24px;box-shadow:0 10px 28px #75506b12}.hero{text-align:center;padding:20px 16px;margin-bottom:14px}.hero h1{margin:4px 0;font-size:clamp(26px,6vw,36px);color:#b84d78}.hero p{margin:6px 0;color:#82737d}.cast{display:flex;justify-content:center;align-items:end;gap:14px;margin:10px 0 0}.person{font-size:48px;display:grid;gap:0}.person small{font-size:11px;color:#8d7884;font-weight:800}.panel{padding:17px;margin:13px 0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{background:#fff8fb;border:2px solid #f0d6e2;border-radius:15px;padding:12px 5px;font-weight:800;color:#795468;cursor:pointer}.mode.active{border-color:#d75f91;background:#fff0f6;color:#a9366c}.btn{border:0;border-radius:14px;padding:13px 18px;background:#d85f91;color:#fff;font-weight:850;font-size:16px;cursor:pointer}.btn:disabled{opacity:.45}.secondary{background:#ecebfa;color:#575b9a}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:#78566a}.track{height:9px;background:#f4e7ee;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;background:linear-gradient(90deg,#e98ab0,#8b8fe1);width:0;transition:.25s}.stairs{height:160px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#eaf3ff,#fff5fa);margin:12px 0;display:flex;align-items:end;justify-content:center;padding-bottom:10px}.step{position:absolute;width:58px;height:24px;background:#d7c4ed;border:2px solid #b49bd2;border-radius:7px;transform:skewY(-18deg)}.step:nth-child(1){bottom:12px;left:8%}.step:nth-child(2){bottom:38px;left:25%}.step:nth-child(3){bottom:64px;left:42%}.step:nth-child(4){bottom:90px;left:59%}.step:nth-child(5){bottom:116px;left:76%}.climber{position:absolute;bottom:20px;left:calc(8% + var(--climb,0%));font-size:35px;transition:left .35s;z-index:2}.question{font-size:19px;line-height:1.7;font-weight:800;margin:10px 0 15px}.answers{display:grid;gap:9px}.answer{background:#fff;border:1.5px solid #eadce5;border-radius:13px;padding:13px;text-align:left;font-size:15px;font-weight:700;color:#554451;cursor:pointer}.answer:hover{border-color:#d85f91;background:#fff7fa}.answer.good{border-color:#2c9a6c;background:#effaf4}.answer.bad{border-color:#d45b67;background:#fff1f2}.message{padding:12px;border-radius:12px;background:#f7f5fc;margin-top:12px;min-height:46px}.hidden{display:none!important}.result{text-align:center}.floor{font-size:42px;font-weight:900;color:#b84d78}.tiny{font-size:12px;color:#968792}@media(max-width:440px){.modes{grid-template-columns:1fr}.panel{padding:14px}.question{font-size:17px}}
+</style></head><body><div class="wrap">
+<header class="hero"><div style="font-size:13px;font-weight:900;letter-spacing:2px;color:#c36a91">SERA TEACHER GAME</div><h1>🏆 세라쌤 TOPIK 계단왕</h1><p>정답을 맞히고 한 계단씩 올라가자!</p><div class="cast"><div class="person">👩🏻‍🏫<small>세라쌤</small></div><div class="person">👧🏻👦🏻<small>학생 친구들</small></div></div></header>
+<section class="panel" id="setup"><h2 style="margin:0 0 10px">게임 모드 선택</h2><div class="modes"><button class="mode active" data-mode="basic">🌱 TOPIK 1~2급</button><button class="mode" data-mode="mid">📘 TOPIK 3~4급</button><button class="mode" data-mode="idiom">💜 관용어</button></div><p class="tiny">정답을 맞히면 올라가고, 틀리면 하트가 줄어들어요. 5층마다 보스 문제!</p><button class="btn" id="start">게임 시작하기 ▶</button></section>
+<section class="panel hidden" id="game"><div class="topline"><span id="floor">🏢 0층</span><span id="hearts">❤️❤️❤️</span><span id="combo">🔥 0콤보</span></div><div class="track"><div class="fill" id="progress"></div></div><div class="stairs"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="climber" id="climber">👧🏻👦🏻</div></div><div class="topline"><span id="kind">문제</span><span id="score">점수 0</span></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="message" id="message">정답을 선택해 봐요!</div><button class="btn hidden" id="next" style="margin-top:12px">다음 계단 올라가기 →</button></section>
+<section class="panel result hidden" id="result"><div style="font-size:46px">🎉🏆</div><h2 id="endTitle">게임 종료!</h2><div class="floor" id="endFloor">0층</div><p id="endText"></p><button class="btn" id="again">다시 도전하기</button></section>
+<p class="tiny" style="text-align:center">세라쌤 TOPIK 특강 · 학습용 게임</p></div>
+<script>
+const bank={
+basic:[
+["‘약속’의 뜻으로 알맞은 것은?","미리 정한 일","맛있는 음식","학교 교실","미리 정한 일","어휘"],
+["빈칸에 알맞은 말은? 저는 아침에 밥을 _____.","먹어요","마셔요","읽어요","먹어요","문법"],
+["‘도서관’에서 할 수 있는 일은?","책을 빌리다","수영하다","요리하다","책을 빌리다","어휘"],
+["‘오늘은 어제보다 춥습니다.’와 같은 뜻은?","오늘 기온이 더 낮습니다","오늘은 어제와 같습니다","어제 더 추웠습니다","오늘 기온이 더 낮습니다","읽기"],
+["빈칸에 알맞은 말은? 시간이 없____ 빨리 갑시다.","으니까","지만","거나","으니까","문법"],
+["‘가끔’과 뜻이 가장 가까운 것은?","때때로","항상","전혀","때때로","어휘"]
+],
+mid:[
+["‘좀처럼 포기하지 않는다’와 뜻이 가까운 것은?","쉽게 포기하지 않는다","자주 포기한다","갑자기 포기한다","쉽게 포기하지 않는다","어휘"],
+["빈칸에 알맞은 표현은? 비가 오____ 경기는 계속되었다.","는데도","으니까","으려고","는데도","문법"],
+["‘환경을 보호하기 위해 일회용품 사용을 줄이고 있다.’의 중심 내용은?","환경 보호를 위한 실천","일회용품 가격 인상","여행 계획","환경 보호를 위한 실천","읽기"],
+["‘경험을 바탕으로’의 뜻은?","직접 해 본 일을 근거로","상상만으로","다른 사람의 소문으로","직접 해 본 일을 근거로","어휘"],
+["빈칸에 알맞은 것은? 한국에 온 지 벌써 2년이 _____.","되었다","했다","갔다","되었다","문법"],
+["‘꾸준히 노력하면 실력이 향상된다.’와 같은 뜻은?","계속 노력할수록 실력이 좋아진다","노력하지 않아도 실력이 좋아진다","실력은 변하지 않는다","계속 노력할수록 실력이 좋아진다","읽기"]
+],
+idiom:[
+["‘손이 크다’의 뜻은?","씀씀이가 후하거나 넉넉하게 준비하다","손이 길다","일을 천천히 하다","씀씀이가 후하거나 넉넉하게 준비하다","관용어"],
+["‘귀를 기울이다’의 뜻은?","주의 깊게 듣다","크게 말하다","귀를 만지다","주의 깊게 듣다","관용어"],
+["‘발을 맞추다’의 뜻은?","서로 행동이나 속도를 맞추다","빨리 달리다","신발을 사다","서로 행동이나 속도를 맞추다","관용어"],
+["‘입이 무겁다’의 뜻은?","비밀을 잘 지키다","말을 많이 하다","밥을 많이 먹다","비밀을 잘 지키다","관용어"],
+["‘마음을 먹다’의 뜻은?","결심하다","식사하다","기분이 나쁘다","결심하다","관용어"],
+["‘발 벗고 나서다’의 뜻은?","적극적으로 나서서 돕다","신발을 벗다","집에 돌아가다","적극적으로 나서서 돕다","관용어"],
+["‘눈이 높다’의 뜻은?","선택 기준이 까다롭고 높다","시력이 좋다","눈이 크다","선택 기준이 까다롭고 높다","관용어"],
+["‘손을 잡다’의 뜻은?","서로 협력하다","혼자 일하다","손을 씻다","서로 협력하다","관용어"],
+["‘가슴이 뭉클하다’의 뜻은?","감동으로 마음이 벅차다","가슴이 아프다","기분이 지루하다","감동으로 마음이 벅차다","관용어"],
+["‘한배를 타다’의 뜻은?","같은 처지에서 함께하다","배를 운전하다","여행을 떠나다","같은 처지에서 함께하다","관용어"]
+]};
+let mode="basic",deck=[],index=0,lives=3,score=0,combo=0,floor=0,locked=false;
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;}));
+$("start").onclick=()=>{deck=[...bank[mode]].sort(()=>Math.random()-.5);index=0;lives=3;score=0;combo=0;floor=0;$("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");showQuestion();};
+function showQuestion(){locked=false;const q=deck[index%deck.length];$("floor").textContent="🏢 "+floor+"층";$("hearts").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);$("combo").textContent="🔥 "+combo+"콤보";$("score").textContent="점수 "+score;$("progress").style.width=((index%5+1)*20)+"%";$("climber").style.setProperty("--climb",(Math.min(floor%6,5)*15)+"%");$("kind").textContent=floor>0&&floor%5===4?"👑 보스 문제":q[5];$("question").textContent=q[0];$("answers").innerHTML="";[q[1],q[2],q[3]].sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>choose(b,v,q);$("answers").appendChild(b);});$("message").textContent="정답을 선택해 봐요!";$("next").classList.add("hidden");}
+function choose(btn,val,q){if(locked)return;locked=true;const good=val===q[4];document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===q[4])b.classList.add("good");});if(good){floor++;combo++;score+=10+(combo>=3?5:0);$("message").textContent="정답! 🎉 한 계단 올라갔어요!"+(combo>=3?" 연속 정답 보너스!":"");}else{btn.classList.add("bad");lives--;combo=0;$("message").textContent="아쉬워요! 정답은 ‘"+q[4]+"’예요. 세라쌤과 다시 도전해 봐요!";}index++;$("floor").textContent="🏢 "+floor+"층";$("hearts").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);$("combo").textContent="🔥 "+combo+"콤보";$("score").textContent="점수 "+score;if(lives<=0){$("next").textContent="결과 보기";}else{$("next").textContent="다음 계단 올라가기 →";}$("next").classList.remove("hidden");}
+$("next").onclick=()=>{if(lives<=0||floor>=20){endGame();return;}showQuestion();};
+function endGame(){$("game").classList.add("hidden");$("result").classList.remove("hidden");$("endTitle").textContent=lives<=0?"도전 종료!":"멋져요! 20층 도전 완료!";$("endFloor").textContent=floor+"층";$("endText").textContent="점수 "+score+"점 · 최고 콤보 "+combo+"회. 세라쌤과 학생 친구들이 응원해요!";}
+$("again").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden");};
+</script></body></html>
