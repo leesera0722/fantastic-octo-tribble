@@ -180,15 +180,16 @@ const idioms = [
  {word:"입이 무겁다",meaning:"비밀이나 다른 사람의 이야기를 쉽게 말하지 않다.",example:"민지는 입이 무거워서 비밀을 잘 지킨다."},
  {word:"마음을 먹다",meaning:"어떤 일을 하기로 결심하다.",example:"나는 올해부터 매일 한국어를 공부하기로 마음을 먹었다."},
  {word:"한배를 타다",meaning:"같은 처지나 운명에 놓여 함께 행동하게 되다.",example:"우리는 같은 목표를 가진 동료로서 한배를 탔다."},
- {word:"손을 놓다",meaning:"하던 일을 그만두거나 더 이상 관여하지 않다.",example:"그는 어려움이 있어도 연구에서 손을 놓지 않았다."},
+ {word:"손이 크다",meaning:"씀씀이가 후하거나 음식을 넉넉하게 많이 준비하다.",example:"우리 어머니는 손이 커서 명절마다 음식을 넉넉하게 만드신다."},
  {word:"발 벗고 나서다",meaning:"어떤 일을 적극적으로 돕거나 해결하려고 나서다.",example:"주민들은 마을을 깨끗하게 만들기 위해 발 벗고 나섰다."},
  {word:"가슴이 뭉클하다",meaning:"감동이나 고마움 등으로 마음이 벅차오르다.",example:"졸업식에서 친구들의 편지를 읽으니 가슴이 뭉클했다."}
 ];
 const idiomQuiz = [
- {q:"팀원들이 서로 속도를 맞추어 함께 일했다.",a:"발을 맞추다",opts:["발을 맞추다","눈이 높다","입이 무겁다","손을 놓다"],why:"‘발을 맞추다’는 서로 행동이나 속도를 조화롭게 맞춘다는 뜻입니다."},
+ {q:"팀원들이 서로 속도를 맞추어 함께 일했다.",a:"발을 맞추다",opts:["발을 맞추다","눈이 높다","입이 무겁다","손이 크다"],why:"‘발을 맞추다’는 서로 행동이나 속도를 조화롭게 맞춘다는 뜻입니다."},
  {q:"다른 사람의 의견을 주의 깊게 들었다.",a:"귀를 기울이다",opts:["손을 잡다","귀를 기울이다","한배를 타다","마음을 먹다"],why:"‘귀를 기울이다’는 다른 사람의 말을 주의 깊게 듣는다는 뜻입니다."},
  {q:"그 친구는 비밀을 절대 다른 사람에게 말하지 않는다.",a:"입이 무겁다",opts:["눈이 높다","발 벗고 나서다","입이 무겁다","가슴이 뭉클하다"],why:"‘입이 무겁다’는 비밀이나 이야기를 쉽게 말하지 않는다는 뜻입니다."},
- {q:"나는 올해 꼭 한국어 시험에 합격하기로 결심했다.",a:"마음을 먹다",opts:["손을 놓다","마음을 먹다","손을 잡다","발을 맞추다"],why:"‘마음을 먹다’는 어떤 일을 하기로 결심한다는 뜻입니다."},
+ {q:"우리 어머니는 손이 커서 명절마다 음식을 넉넉하게 준비하신다. 여기서 ‘손이 크다’의 뜻은?",a:"씀씀이가 후하거나 넉넉하게 준비하다",opts:["손의 크기가 크다","씀씀이가 후하거나 넉넉하게 준비하다","일을 빨리 끝내다","손재주가 뛰어나다"],why:"‘손이 크다’는 씀씀이가 후하거나 음식을 넉넉하게 많이 준비한다는 뜻입니다."},
+ {q:"나는 올해 꼭 한국어 시험에 합격하기로 결심했다.",a:"마음을 먹다",opts:["마음을 먹다","손을 잡다","발을 맞추다","눈이 높다"],why:"‘마음을 먹다’는 어떤 일을 하기로 결심한다는 뜻입니다."},
  {q:"어려운 이웃을 돕기 위해 주민들이 적극적으로 나섰다.",a:"발 벗고 나서다",opts:["한배를 타다","눈이 높다","발 벗고 나서다","귀를 기울이다"],why:"‘발 벗고 나서다’는 어떤 일을 적극적으로 돕거나 해결하려고 나선다는 뜻입니다."}
 ];
 let idiomAnswers = Array(idiomQuiz.length).fill(null);
@@ -203,7 +204,7 @@ function renderIdioms(){
   const pic=document.createElement('div');
   pic.setAttribute('role','img');pic.setAttribute('aria-label',item.word+' 의미 그림');
   if(i===7){
-   pic.innerHTML='<svg viewBox="0 0 100 90" width="74" height="68" role="img" aria-label="손에서 연필을 놓고 책상 위에 내려놓는 모습"><rect x="14" y="51" width="72" height="8" rx="3" fill="#d9b38c"/><rect x="25" y="24" width="38" height="27" rx="3" fill="#fff" stroke="#9b8bc9" stroke-width="3"/><path d="M31 32h25M31 39h19" stroke="#c5bddb" stroke-width="2" stroke-linecap="round"/><path d="M59 48l18-24 6 4-18 24-8 3z" fill="#f2c45b" stroke="#9b7835" stroke-width="2"/><path d="M12 17q8-7 15 0l8 8-7 7-9-6q-7-3-7-9z" fill="#f3c2a7" stroke="#9b6c60" stroke-width="2"/><path d="M27 29l8 7" stroke="#9b6c60" stroke-width="3" stroke-linecap="round"/><path d="M12 12l-5-5M8 23H2" stroke="#f0b94f" stroke-width="3" stroke-linecap="round"/></svg>';
+   pic.innerHTML='<svg viewBox="0 0 100 90" width="74" height="68" role="img" aria-label="음식이 가득 담긴 큰 그릇을 넉넉하게 차리는 모습"><ellipse cx="50" cy="69" rx="39" ry="9" fill="#e9c9a7"/><path d="M14 43q36 45 72 0l-7 25H21z" fill="#fff" stroke="#b98c74" stroke-width="3"/><path d="M20 43q30-18 60 0" fill="#f6c96c" stroke="#b98c74" stroke-width="3"/><circle cx="35" cy="39" r="8" fill="#8fbd72"/><circle cx="51" cy="31" r="9" fill="#e98b70"/><circle cx="67" cy="39" r="8" fill="#8fbd72"/><path d="M29 20q-8-10 0-15M49 17q-8-10 0-15M69 20q-8-10 0-15" fill="none" stroke="#e7a45c" stroke-width="3" stroke-linecap="round"/><path d="M5 53q8-12 17-3M95 53q-8-12-17-3" fill="none" stroke="#e9a88d" stroke-width="7" stroke-linecap="round"/></svg>';
   }else{pic.textContent=scenes[i];}
   pic.style.cssText='display:flex;align-items:center;justify-content:center;flex:0 0 82px;width:82px;height:76px;border-radius:12px;background:#fff0f5;font-size:29px;letter-spacing:-5px';
   const body=document.createElement('div');body.style.minWidth='0';
