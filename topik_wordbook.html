@@ -101,51 +101,14 @@ const grammar=[
 
 const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];
 // 예문 속 학습 목표 어휘·문법만 빨간색으로 강조
-function exampleHtml(x){
- const patterns={
- "A/V-아/어도":/아도|어도|여도/,
- "N에 비해(서)":/에 비해서?/,
- "A/V-거든(요)":/거든요?/,
- "A-(으)ㄴ 편이다 / V-는 편이다":/(?:은|ㄴ|는) 편/,
- "A/V-(으)ㄹ수록":/(?:을|ㄹ)수록/,
- "V-고자 / V-기 위해서":/고자|기 위해서/,
- "V-는 대신에":/는 대신에/,
- "V-는 바람에":/는 바람에/,
- "V-자마자":/자마자/,
- "N일 뿐이다":/일 뿐/,
- "N이면 좋겠다":/이면 좋겠/,
- "N일 리가 없다":/일 리가 없/,
- "N인 셈이다":/인 셈/,
- "N이나 마찬가지이다":/이나 마찬가지/,
- "V-기 나름이다":/기 나름/,
- "V-기에 달려 있다":/기에 달려 있/,
- "A/V-(으)ㄹ 만하다":/(?:을|ㄹ) 만/,
- "A/V-(으)ㄹ 수도 있다":/(?:을|ㄹ) 수도/
- };
- let found=null, at=-1;
- if(x.type==="grammar"){
-   const re=patterns[x.w];
-   const m=re&&x.ex.match(re);
-   if(m){found=m[0];at=m.index;}
- }else{
-   const candidates=[x.w.replace(/다$/,""),x.w.replace(/하다$/,"하"),x.w.replace(/하다$/,"해")];
-   for(const candidate of candidates){
-     if(candidate.length<2) continue;
-     const p=x.ex.indexOf(candidate);
-     if(p>=0){found=candidate;at=p;break;}
-   }
- }
- if(at<0) return x.ex;
- return x.ex.slice(0,at)+"<mark>"+found+"</mark>"+x.ex.slice(at+found.length);
-}
 let level="all",flashIndex=0,flashPool=all,questions=[],answers=[],graded=false,testLang="vi";
 const $=id=>document.getElementById(id);
-function renderList(){const q=$("search").value.trim().toLowerCase();const data=all.filter(x=>(level==="all"||x.type===level)&&[x.w,x.en,x.vi,x.mn,x.pos].join(" ").toLowerCase().includes(q));$("count").textContent="자료 "+data.length+"개";$("wordList").innerHTML=data.map(x=>'<article class="word"><span class="tag">'+(x.type==="grammar"?"문법":"어휘")+" · "+x.pos+'</span><h3>'+x.w+'</h3><p><span class="lang">English</span> · '+x.en+'</p><p><span class="lang">Tiếng Việt</span> · '+x.vi+'</p><p><span class="lang">Монгол</span> · '+x.mn+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<p class="example">&lt;예문&gt; · '+exampleHtml(x)+'</p></article>').join("")||'<p>검색 결과가 없어요.</p>'}
+function renderList(){const q=$("search").value.trim().toLowerCase();const data=all.filter(x=>(level==="all"||x.type===level)&&[x.w,x.en,x.vi,x.mn,x.pos].join(" ").toLowerCase().includes(q));$("count").textContent="자료 "+data.length+"개";$("wordList").innerHTML=data.map(x=>'<article class="word"><span class="tag">'+(x.type==="grammar"?"문법":"어휘")+" · "+x.pos+'</span><h3>'+x.w+'</h3><p><span class="lang">English</span> · '+x.en+'</p><p><span class="lang">Tiếng Việt</span> · '+x.vi+'</p><p><span class="lang">Монгол</span> · '+x.mn+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<p class="example">&lt;예문&gt; · '+x.ex+'</p></article>').join("")||'<p>검색 결과가 없어요.</p>'}
 function setView(v){["list","flash","test"].forEach(k=>$(k+"View").classList.toggle("hidden",k!==v));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="flash")setupFlash();if(v==="test")setupTest()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.view));$("search").addEventListener("input",renderList);
 document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll(".filter").forEach(z=>z.classList.toggle("active",z===b));renderList()});
 function setupFlash(){flashPool=all.filter(x=>level==="all"||level===x.type);if(!flashPool.length)flashPool=all;flashIndex=0;showFlash()}
-function showFlash(){const x=flashPool[flashIndex];$("flashCount").textContent=(flashIndex+1)+" / "+flashPool.length;$("flashTag").textContent=x.type==="grammar"?"문법":"어휘";$("flashWord").textContent=x.w;$("flashMeaning").innerHTML='<p>English · '+x.en+'</p><p>Tiếng Việt · '+x.vi+'</p><p>Монгол · '+x.mn+'</p><p class="example">&lt;예문&gt; · '+exampleHtml(x)+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'');$("flashMeaning").classList.add("hidden");$("reveal").classList.remove("hidden")}
+function showFlash(){const x=flashPool[flashIndex];$("flashCount").textContent=(flashIndex+1)+" / "+flashPool.length;$("flashTag").textContent=x.type==="grammar"?"문법":"어휘";$("flashWord").textContent=x.w;$("flashMeaning").innerHTML='<p>English · '+x.en+'</p><p>Tiếng Việt · '+x.vi+'</p><p>Монгол · '+x.mn+'</p><p class="example">&lt;예문&gt; · '+x.ex+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'');$("flashMeaning").classList.add("hidden");$("reveal").classList.remove("hidden")}
 $("reveal").onclick=()=>{$("flashMeaning").classList.remove("hidden");$("reveal").classList.add("hidden")};$("prevCard").onclick=()=>{flashIndex=(flashIndex-1+flashPool.length)%flashPool.length;showFlash()};$("nextCard").onclick=()=>{flashIndex=(flashIndex+1)%flashPool.length;showFlash()};
 function setupTest(){const pool=all.filter(x=>level==="all"||x.type===level);questions=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));answers=Array(questions.length).fill(null);graded=false;$("testResult").textContent="";$("retryTest").classList.add("hidden");$("submitTest").classList.remove("hidden");$("testProgress").textContent=questions.length+"문항";$("quizVi").classList.toggle("primary",testLang==="vi");$("quizVi").classList.toggle("secondary",testLang!=="vi");$("quizEn").classList.toggle("primary",testLang==="en");$("quizEn").classList.toggle("secondary",testLang!=="en");const field=testLang;questions=questions.filter(x=>x[field]);$("testArea").innerHTML=questions.map((x,i)=>{const distractors=pool.filter(y=>y.w!==x.w&&y[field]).map(y=>y[field]).filter((v,j,a)=>a.indexOf(v)===j).sort(()=>Math.random()-.5).slice(0,3);const options=[x[field],...distractors].sort(()=>Math.random()-.5);return '<div class="testq"><b>문제 '+(i+1)+'. '+x.w+'의 '+(field==="vi"?"베트남어":"영어")+' 뜻은?</b>'+options.map(op=>'<button class="choice" data-q="'+i+'" data-v="'+encodeURIComponent(op)+'">'+op+'</button>').join("")+'</div>'}).join("");$("testArea").dataset.correct=JSON.stringify(questions.map(x=>x[field]))}
 $("testArea").addEventListener("click",e=>{const b=e.target.closest(".choice");if(!b||graded)return;const i=Number(b.dataset.q);answers[i]=decodeURIComponent(b.dataset.v);document.querySelectorAll('.choice[data-q="'+i+'"]').forEach(z=>z.classList.toggle("selected",z===b))});
