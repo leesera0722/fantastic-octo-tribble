@@ -102,7 +102,7 @@ const grammar=[
 const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];
 // 예문 속 학습 목표 어휘·문법만 빨간색으로 강조
 function exampleHtml(x){
- const grammarPatterns={
+ const patterns={
  "A/V-아/어도":/아도|어도|여도/,
  "N에 비해(서)":/에 비해서?/,
  "A/V-거든(요)":/거든요?/,
@@ -122,26 +122,22 @@ function exampleHtml(x){
  "A/V-(으)ㄹ 만하다":/(?:을|ㄹ) 만/,
  "A/V-(으)ㄹ 수도 있다":/(?:을|ㄹ) 수도/
  };
- let re=x.type==="grammar"?grammarPatterns[x.w]:null;
- if(!re){
-   let stem=x.w.replace(/다$/,"");
-   if(x.w.endsWith("하다")) {
-     const base=x.w.slice(0,-2);
-     re=new RegExp(base+"(?:하|해|했|할|합니|하는|하여)");
-   } else if(x.w==="꺼내다") re=/꺼내|꺼냈/;
-   else if(x.w==="깨지다") re=/깨지|깨졌/;
-   else if(x.w==="몰리다") re=/몰리|몰렸/;
-   else if(x.w==="바래다주다") re=/바래다주|바래다주었/;
-   else if(x.w==="담다") re=/담았|담아|담을|담는/;
-   else if(x.w==="떠오르다") re=/떠올랐|떠오르/;
-   else re=new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g,"\\const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];"));
+ let found=null, at=-1;
+ if(x.type==="grammar"){
+   const re=patterns[x.w];
+   const m=re&&x.ex.match(re);
+   if(m){found=m[0];at=m.index;}
+ }else{
+   const candidates=[x.w.replace(/다$/,""),x.w.replace(/하다$/,"하"),x.w.replace(/하다$/,"해")];
+   for(const candidate of candidates){
+     if(candidate.length<2) continue;
+     const p=x.ex.indexOf(candidate);
+     if(p>=0){found=candidate;at=p;break;}
+   }
  }
- const match=x.ex.match(re);
- if(!match) return x.ex;
- const i=match.index, found=match[0];
- return x.ex.slice(0,i)+"<mark>"+found+"</mark>"+x.ex.slice(i+found.length);
+ if(at<0) return x.ex;
+ return x.ex.slice(0,at)+"<mark>"+found+"</mark>"+x.ex.slice(at+found.length);
 }
-
 let level="all",flashIndex=0,flashPool=all,questions=[],answers=[],graded=false,testLang="vi";
 const $=id=>document.getElementById(id);
 function renderList(){const q=$("search").value.trim().toLowerCase();const data=all.filter(x=>(level==="all"||x.type===level)&&[x.w,x.en,x.vi,x.mn,x.pos].join(" ").toLowerCase().includes(q));$("count").textContent="자료 "+data.length+"개";$("wordList").innerHTML=data.map(x=>'<article class="word"><span class="tag">'+(x.type==="grammar"?"문법":"어휘")+" · "+x.pos+'</span><h3>'+x.w+'</h3><p><span class="lang">English</span> · '+x.en+'</p><p><span class="lang">Tiếng Việt</span> · '+x.vi+'</p><p><span class="lang">Монгол</span> · '+x.mn+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<p class="example">&lt;예문&gt; · '+exampleHtml(x)+'</p></article>').join("")||'<p>검색 결과가 없어요.</p>'}
