@@ -42,7 +42,7 @@ function draw(t=0){
  }
  let hop=active&&!paused?Math.max(0,Math.sin(t/90))*4:0;g.textAlign='center';g.font='48px serif';g.fillText('🧑🏻‍🎓',180,350-hop);g.font='23px serif';g.fillText('👩🏻‍🏫',286,423);g.font='20px serif';g.fillText('👧🏻',75,438);g.fillStyle='#654f72';g.font='bold 11px sans-serif';g.fillText('SERA TOPIK',180,480);
 }
-function stats(){$('floor').textContent='계단 '+floor;$('score').textContent='점수 '+score;$('best').textContent='최고 '+best}
+function stats(){const stage=stages[stageIndex];$('floor').textContent=stage.steps===null?'무한 '+floor:stage.name+' '+floor+'/'+stage.steps;$('score').textContent='점수 '+score;$('best').textContent='최고 '+best}
 function begin(){beginStage(0)}
 function beginStage(index){
  cancelAnimationFrame(raf);stageIndex=index;mode=stages[index].mode;floor=0;remainingMs=gameMs;quizPos=0;
