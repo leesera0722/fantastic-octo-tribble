@@ -82,7 +82,10 @@ function render(){const q=questions[current];$("count").textContent=(current+1)+
 document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{
  activeCategory=btn.dataset.category;
  questionBank=activeCategory==="vocab"?vocabBank:activeCategory==="grammar"?grammarBank:readingBank;
- usedQuestionIndexes=[];
+ questions=questionBank.slice(0,10);
+ usedQuestionIndexes=Array.from({length:questions.length},(_,i)=>i);
+ current=0;
+ answers=Array(questions.length).fill(null);
  document.querySelectorAll("[data-category]").forEach(b=>{b.className=b.dataset.category===activeCategory?"primary":"ghost"});
  const names={reading:"읽기",vocab:"어휘",grammar:"문법"};
  $("begin").textContent=names[activeCategory]+" 연습하기";
