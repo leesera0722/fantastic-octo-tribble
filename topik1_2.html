@@ -65,7 +65,8 @@ const grammarBank=[
 ];
 let activeCategory="reading";
 let questionBank=readingBank;
-\nlet questions=questionBank.slice(0,10);
+
+let questions=questionBank.slice(0,10);
 let usedQuestionIndexes=Array.from({length:10},(_,i)=>i);
 function chooseNextRound(){
  let available=questionBank.map((_,i)=>i).filter(i=>!usedQuestionIndexes.includes(i));
@@ -86,7 +87,8 @@ document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("
  const names={reading:"읽기",vocab:"어휘",grammar:"문법"};
  $("begin").textContent=names[activeCategory]+" 연습하기";
 }));
-\n$("begin").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render()};$("hintBtn").onclick=()=>{$("hintBox").classList.toggle("hidden");$("hintBtn").textContent=$("hintBox").classList.contains("hidden")?"💡 힌트 보기":"힌트 닫기"};$("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(current<questions.length-1){current++;render()}};
+
+$("begin").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render()};$("hintBtn").onclick=()=>{$("hintBox").classList.toggle("hidden");$("hintBtn").textContent=$("hintBox").classList.contains("hidden")?"💡 힌트 보기":"힌트 닫기"};$("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(current<questions.length-1){current++;render()}};
 function gradeQuiz(){
   let score = 0;
   for(let i=0;i<questions.length;i++){
