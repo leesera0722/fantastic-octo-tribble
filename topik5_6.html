@@ -48,8 +48,14 @@ let usedQuestionIndexes=Array.from({length:10},(_,i)=>i);
 function chooseNextRound(){
  let available=questionBank.map((_,i)=>i).filter(i=>!usedQuestionIndexes.includes(i));
  if(available.length<10){usedQuestionIndexes=[];available=questionBank.map((_,i)=>i);}
- for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
- const picked=available.slice(0,10);usedQuestionIndexes.push(...picked);
+ const picked=[];
+ for(const [type,count] of [["어휘",3],["문법",3],["읽기",4]]){
+  const group=available.filter(i=>questionBank[i].type===type);
+  for(let i=group.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[group[i],group[j]]=[group[j],group[i]];}
+  picked.push(...group.slice(0,count));
+ }
+ if(picked.length!==10)throw new Error("문제은행의 영역별 문항 수를 확인해 주세요.");
+ usedQuestionIndexes.push(...picked);
  questions=picked.map(i=>questionBank[i]);
  current=0;answers=Array(questions.length).fill(null);graded=false;
  $("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();
