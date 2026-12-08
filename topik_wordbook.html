@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff4f7"><title>세라쌤 TOPIK 쏙쏙 단어장</title>
+<style>
+:root{--pink:#e9799b;--deep:#b84d72;--pale:#fff0f4;--ink:#382d34;--muted:#887b81;--line:#f0dce3}
+*{box-sizing:border-box}body{margin:0;padding:18px 12px 40px;background:linear-gradient(145deg,#fff4f7,#f2f3ff);font-family:Arial,"Noto Sans KR",sans-serif;color:var(--ink)}
+.wrap{max-width:850px;margin:auto}.head{text-align:center;padding:18px 8px 22px}.head small{color:var(--deep);font-weight:800;letter-spacing:2px}.head h1{font-size:clamp(27px,6vw,38px);margin:9px 0}.head p{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px;margin:13px 0;box-shadow:0 10px 28px #81536b10}
+.tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tab,.filter,button{font:inherit;border:0;border-radius:12px;padding:11px 14px;font-weight:750;cursor:pointer}.tab{background:#f8edf1;color:var(--deep)}.tab.active,.primary{background:var(--pink);color:#fff}.filter{background:#f7f4ff;color:#625c85}.filter.active{background:#626bc5;color:#fff}
+.search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;font:inherit;margin:12px 0;outline-color:var(--pink)}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px;margin:8px 2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.word{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fffafd;min-width:0}.word h3{margin:0 0 7px;color:var(--deep);font-size:18px}.word p{margin:5px 0;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.word .example{color:#655b61;background:#fff;padding:9px;border-radius:10px;margin-top:9px}.tag{font-size:11px;background:#f3eaf8;color:#74558b;border-radius:20px;padding:4px 8px;display:inline-block;margin-bottom:7px}
+.lang{font-size:12px;color:#786d74;font-weight:700}.hidden{display:none!important}.primary{padding:13px 17px}.secondary{background:#fff4f7;color:var(--deep);border:1px solid var(--line)}.flash{max-width:560px;margin:15px auto;text-align:center;padding:28px 18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#fffafd,#f8f6ff);min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}.flash h2{font-size:30px;margin:6px}.flash .meaning{line-height:1.7;color:#655b61}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.testq{padding:14px;border:1px solid var(--line);border-radius:15px;margin:10px 0}.choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);margin:7px 0;padding:12px;border-radius:11px;font-weight:500}.choice.selected{border-color:var(--pink);background:var(--pale)}.result{text-align:center;color:var(--deep);font-size:24px;font-weight:900}.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:13px}.head{padding-top:8px}}
+</style></head><body><main class="wrap">
+<header class="head"><small>SERA TEACHER · KOREAN CLASS</small><h1>세라쌤 TOPIK 쏙쏙</h1><p>단어를 익히고, 뜻을 확인하고, 실력까지 점검해요 💗</p></header>
+<section class="panel"><div class="tabs"><button class="tab active" data-view="list">📚 단어장</button><button class="tab" data-view="flash">🃏 암기 카드</button><button class="tab" data-view="test">📝 단어 시험</button></div></section>
+<section id="listView" class="panel"><div class="filters" id="levels"><button class="filter active" data-level="all">전체</button><button class="filter" data-level="vocab">어휘</button><button class="filter" data-level="grammar">문법</button></div><input id="search" class="search" placeholder="한국어·영어·베트남어로 검색해 보세요"><div class="meta"><span id="count">자료 0개</span><span>한국어 · Tiếng Việt · English · Монгол</span></div><div id="wordList" class="grid"></div></section>
+<section id="flashView" class="panel hidden"><div class="meta"><span id="flashCount">1 / 1</span><span>암기 카드</span></div><div class="flash"><span class="tag" id="flashTag">어휘</span><h2 id="flashWord"></h2><div id="flashMeaning" class="meaning hidden"></div><button class="primary" id="reveal">뜻 확인하기</button></div><div class="actions"><button class="secondary" id="prevCard">← 이전</button><button class="primary" id="nextCard">다음 →</button></div></section>
+<section id="testView" class="panel hidden"><div class="meta"><span>무작위 10문항</span><span id="testProgress">준비 완료</span></div><div id="testArea"></div><div class="actions"><button class="primary" id="submitTest">채점하기</button><button class="secondary hidden" id="retryTest">다시 풀기</button></div><div id="testResult" class="result"></div></section>
+<p class="note">※ 몽골어 뜻은 현재 일부 항목부터 제공하며, 나머지는 순차적으로 보완할 수 있어요.<br>기존 TOPIK 퀴즈는 첫 화면의 TOPIK 퀴즈 메뉴에서 그대로 이용할 수 있어요.</p>
+</main>
+<script>
+const words=[
+{w:"줄무늬",pos:"명사",en:"stripes",vi:"sọc, vằn",mn:"судал, хээ",ex:"이 셔츠에는 파란 줄무늬가 있어요."},
+{w:"꺼내다",pos:"동사",en:"to take out; to pull out",vi:"lấy ra, rút ra",mn:"гаргаж авах",ex:"가방에서 책을 꺼냈어요."},
+{w:"방문하다",pos:"동사",en:"to visit",vi:"thăm, ghé thăm",mn:"айлчлах",ex:"주말에 친구 집을 방문했어요."},
+{w:"동료",pos:"명사",en:"colleague; coworker",vi:"đồng nghiệp",mn:"хамтран ажиллагч",ex:"회사 동료와 점심을 먹었어요."},
+{w:"입장하다",pos:"동사",en:"to enter",vi:"vào cửa, đi vào",mn:"орох",ex:"공연장에 입장하기 전에 표를 보여 주세요."},
+{w:"한식",pos:"명사",en:"Korean food",vi:"món ăn Hàn Quốc",mn:"солонгос хоол",ex:"저는 한식을 좋아해요."},
+{w:"양념치킨",pos:"명사",en:"Korean fried chicken with spicy-sweet sauce",vi:"gà rán sốt cay ngọt kiểu Hàn",mn:"амтлагчтай шарсан тахиа",ex:"저녁에 양념치킨을 먹었어요."},
+{w:"선호하다",pos:"동사",en:"to prefer",vi:"ưa thích, thích hơn",mn:"илүүд үзэх",ex:"저는 조용한 카페를 선호해요."},
+{w:"떠오르다",pos:"동사",en:"to come to mind; to recall",vi:"chợt nhớ ra, hiện lên trong đầu",mn:"санаанд орох",ex:"좋은 생각이 갑자기 떠올랐어요."},
+{w:"키오스크",pos:"명사",en:"kiosk; self-service machine",vi:"ki-ốt, máy tự phục vụ",mn:"өөртөө үйлчлэх төхөөрөмж",ex:"키오스크에서 음식을 주문했어요."},
+{w:"충전기",pos:"명사",en:"charger",vi:"bộ sạc",mn:"цэнэглэгч",ex:"휴대폰 충전기를 빌렸어요."},
+{w:"감소하다",pos:"동사",en:"to decrease; to reduce",vi:"giảm, giảm bớt",mn:"буурах, багасах",ex:"올해는 쓰레기가 감소했어요."},
+{w:"증가하다",pos:"동사",en:"to increase",vi:"tăng, gia tăng",mn:"нэмэгдэх, өсөх",ex:"온라인 주문이 증가했어요."},
+{w:"요가",pos:"명사",en:"yoga",vi:"yoga",mn:"йог",ex:"아침마다 요가를 해요."},
+{w:"염색",pos:"명사",en:"hair dyeing",vi:"nhuộm tóc",mn:"үс будах",ex:"이번 주말에 머리를 염색할 거예요."},
+{w:"파마",pos:"명사",en:"perm",vi:"uốn tóc",mn:"үс буржийлгах",ex:"언니가 파마를 했어요."},
+{w:"전시회",pos:"명사",en:"exhibition",vi:"triển lãm",mn:"үзэсгэлэн",ex:"미술관에서 사진 전시회를 봤어요."},
+{w:"숙소",pos:"명사",en:"lodging; accommodation",vi:"chỗ ở, nơi lưu trú",mn:"байрлах газар",ex:"여행 숙소를 미리 예약했어요."},
+{w:"포함",pos:"명사",en:"inclusion; included",vi:"bao gồm",mn:"багтаасан",ex:"가격에 아침 식사가 포함되어 있어요."},
+{w:"배웅하다",pos:"동사",en:"to see someone off",vi:"tiễn, tiễn đưa",mn:"үдэж өгөх",ex:"역까지 친구를 배웅했어요."},
+{w:"낯설다",pos:"형용사",en:"to be unfamiliar; strange",vi:"lạ lẫm, xa lạ",mn:"танихгүй, дасал болоогүй",ex:"처음 온 곳이라 모든 것이 낯설어요."},
+{w:"바래다주다",pos:"동사",en:"to see someone off; to escort",vi:"đưa ai đó về tận nơi",mn:"хүргэж өгөх",ex:"친구가 집 앞까지 바래다주었어요."},
+{w:"안무",pos:"명사",en:"choreography",vi:"biên đạo múa",mn:"бүжгийн хөдөлгөөний найруулга",ex:"가수의 새로운 안무가 멋있어요."},
+{w:"휴가철",pos:"명사",en:"vacation season",vi:"mùa nghỉ hè, mùa du lịch",mn:"амралтын улирал",ex:"휴가철에는 바닷가에 사람이 많아요."},
+{w:"계곡",pos:"명사",en:"valley; gorge",vi:"thung lũng, khe suối",mn:"уулын хавцал, голын хөндий",ex:"여름에 계곡으로 놀러 갔어요."},
+{w:"등산",pos:"명사",en:"hiking; mountain climbing",vi:"leo núi",mn:"ууланд авирах",ex:"주말에 친구와 등산을 했어요."},
+{w:"포장하다",pos:"동사",en:"to wrap; to pack",vi:"gói, đóng gói",mn:"боох, савлах",ex:"선물을 예쁘게 포장했어요."},
+{w:"깨지다",pos:"동사",en:"to break; to be broken",vi:"vỡ, bị vỡ",mn:"хагарах",ex:"컵이 바닥에 떨어져 깨졌어요."},
+{w:"봉사",pos:"명사",en:"volunteer work; service",vi:"hoạt động tình nguyện",mn:"сайн дурын ажил",ex:"주말에 봉사 활동을 했어요."},
+{w:"참여하다",pos:"동사",en:"to participate",vi:"tham gia",mn:"оролцох",ex:"많은 학생이 행사에 참여했어요."},
+{w:"몰리다",pos:"동사",en:"to crowd; to flock",vi:"đổ dồn, tập trung đông",mn:"цугларах, бөөгнөрөх",ex:"사람들이 출입구로 몰렸어요."},
+{w:"인생",pos:"명사",en:"life",vi:"cuộc đời",mn:"амьдрал",ex:"인생에서 경험은 중요해요."},
+{w:"정성",pos:"명사",en:"sincerity; devotion",vi:"tấm lòng, sự tận tâm",mn:"чин сэтгэл",ex:"어머니가 정성껏 음식을 준비하셨어요."},
+{w:"담다",pos:"동사",en:"to put in; to contain",vi:"đựng, cho vào",mn:"хийх, агуулах",ex:"그릇에 과일을 담았어요."},
+{w:"신선하다",pos:"형용사",en:"fresh",vi:"tươi, tươi mới",mn:"шинэхэн",ex:"시장에서 신선한 채소를 샀어요."},
+{w:"재료",pos:"명사",en:"ingredient; material",vi:"nguyên liệu",mn:"орц, материал",ex:"요리에 필요한 재료를 준비했어요."},
+{w:"승강장",pos:"명사",en:"platform",vi:"sân ga, nơi chờ tàu",mn:"тавцан, галт тэрэгний тавцан",ex:"지하철 승강장에서 열차를 기다려요."},
+{w:"출입문",pos:"명사",en:"entrance and exit door",vi:"cửa ra vào",mn:"орох, гарах хаалга",ex:"출입문을 꼭 닫아 주세요."},
+{w:"무리하다",pos:"형용사",en:"to overdo; to strain oneself",vi:"làm quá sức",mn:"хэт их ачаалал авах",ex:"아프면 무리하지 마세요."},
+{w:"안방",pos:"명사",en:"main bedroom",vi:"phòng ngủ chính",mn:"гол унтлагын өрөө",ex:"할머니는 안방에서 쉬고 계세요."},
+{w:"선명하다",pos:"형용사",en:"clear; vivid",vi:"rõ nét",mn:"тод",ex:"사진이 아주 선명해요."},
+{w:"생생하다",pos:"형용사",en:"vivid; lively",vi:"sinh động như thật",mn:"амьд мэт тод",ex:"그날의 기억이 아직도 생생해요."},
+{w:"화면",pos:"명사",en:"screen",vi:"màn hình",mn:"дэлгэц",ex:"화면을 조금 크게 해 주세요."},
+{w:"현관",pos:"명사",en:"entrance; front door area",vi:"cửa trước, sảnh vào",mn:"үүдний хэсэг",ex:"현관에서 신발을 벗어요."},
+{w:"교체하다",pos:"동사",en:"to replace; to change",vi:"thay thế",mn:"солих",ex:"고장 난 부품을 교체했어요."},
+{w:"작업",pos:"명사",en:"work; task; operation",vi:"công việc, thao tác",mn:"ажил, үйл ажиллагаа",ex:"작업을 시작하기 전에 확인하세요."},
+{w:"소음",pos:"명사",en:"noise",vi:"tiếng ồn",mn:"чимээ шуугиан",ex:"공사 때문에 소음이 심해요."},
+{w:"양해",pos:"명사",en:"understanding; consideration",vi:"sự thông cảm",mn:"ойлголцол, хүлээц",ex:"불편하시더라도 양해 부탁드립니다."},
+{w:"무덥다",pos:"형용사",en:"hot and humid; sultry",vi:"oi bức",mn:"халуун бүгчим",ex:"오늘은 날씨가 무덥네요."},
+{w:"든든하다",pos:"형용사",en:"reliable; reassuring; filling",vi:"vững tâm, yên tâm",mn:"найдвартай, сэтгэл тайван",ex:"가족이 곁에 있어 든든해요."},
+{w:"끼",pos:"명사",en:"meal",vi:"bữa ăn",mn:"хоол",ex:"하루 세 끼를 규칙적으로 먹어요."},
+{w:"그립다",pos:"형용사",en:"to miss; to long for",vi:"nhớ, nhớ nhung",mn:"санагдах, үгүйлэх",ex:"고향 친구들이 그리워요."},
+{w:"구역",pos:"명사",en:"section; zone; area",vi:"khu vực",mn:"бүс, хэсэг",ex:"이 구역에서는 주차할 수 없어요."},
+{w:"제한",pos:"명사",en:"restriction; limitation",vi:"sự hạn chế",mn:"хязгаарлалт",ex:"사용 시간에 제한이 있어요."},
+{w:"구입하다",pos:"동사",en:"to purchase; to buy",vi:"mua",mn:"худалдан авах",ex:"인터넷에서 책을 구입했어요."},
+{w:"영수증",pos:"명사",en:"receipt",vi:"hóa đơn, biên lai",mn:"баримт",ex:"영수증을 꼭 받아 주세요."}
+];
+const grammar=[
+{w:"A/V-아/어도",pos:"문법",en:"even if; even though",vi:"dù... cũng...",mn:"хэдийгээр ... ч",ex:"비가 와도 우리는 내일 소풍을 갑니다.",desc:"앞의 내용을 가정하거나 인정하더라도 뒤의 내용에 영향을 주지 않을 때 사용해요."},
+{w:"N에 비해(서)",pos:"문법",en:"compared to N",vi:"so với N",mn:"N-тэй харьцуулахад",ex:"작년에 비해 올해 겨울은 따뜻해요.",desc:"앞의 명사를 기준으로 삼아 비교하고 판단할 때 사용해요."},
+{w:"A/V-거든(요)",pos:"문법",en:"because; you see",vi:"vì... mà",mn:"учир нь ...",ex:"오늘은 기분이 좋아요. 시험이 끝났거든요.",desc:"앞서 나온 내용에 대해 말하는 사람이 이유를 덧붙일 때 사용해요."},
+{w:"A-(으)ㄴ 편이다 / V-는 편이다",pos:"문법",en:"tend to; rather",vi:"khá là; thuộc loại",mn:"ихэвчлэн ... талдаа",ex:"제 동생은 키가 큰 편이에요.",desc:"무엇을 단정하기보다 어느 쪽에 가깝다고 말할 때 사용해요."},
+{w:"A/V-(으)ㄹ수록",pos:"문법",en:"the more... the more...",vi:"càng... càng...",mn:"...х тусам ...",ex:"한국어는 공부할수록 재미있어요.",desc:"앞의 정도가 심해짐에 따라 뒤의 내용도 변할 때 사용해요."},
+{w:"V-고자 / V-기 위해서",pos:"문법",en:"in order to; for the purpose of",vi:"để, nhằm",mn:"...хийн тулд",ex:"건강을 지키고자 매일 걷습니다.",desc:"어떤 목적이나 의도를 가지고 행동할 때 사용해요. -고자는 더 격식 있는 표현이에요."},
+{w:"V-는 대신에",pos:"문법",en:"instead of; in return for",vi:"thay vì; đổi lại",mn:"оронд нь",ex:"택시를 타는 대신에 걸어갔어요.",desc:"앞의 행동을 다른 것으로 바꾸거나 그 대가로 뒤의 일을 할 때 사용해요."},
+{w:"V-는 바람에",pos:"문법",en:"because of an unexpected event",vi:"vì... nên (kết quả xấu)",mn:"...-аас болж",ex:"길이 막히는 바람에 지각했어요.",desc:"예상하지 못한 일 때문에 좋지 않은 결과가 생겼을 때 사용해요."},
+{w:"V-자마자",pos:"문법",en:"as soon as",vi:"vừa... là liền",mn:"...магц",ex:"눈을 뜨자마자 휴대폰을 봐요.",desc:"앞의 행동이 끝난 직후 다음 일이 일어날 때 사용해요."},
+{w:"N일 뿐이다",pos:"문법",en:"only; nothing but",vi:"chỉ là; chỉ có",mn:"зөвхөн ... юм",ex:"그는 그냥 친구일 뿐이에요.",desc:"그것 말고는 다른 것이 없다는 뜻이에요."},
+{w:"N이면 좋겠다",pos:"문법",en:"I wish it were N",vi:"ước gì là N thì tốt",mn:"N байсан бол сайхан",ex:"내일이 휴일이면 좋겠어요.",desc:"앞의 상황이 이루어지기를 바라는 마음을 나타내요."},
+{w:"N일 리가 없다",pos:"문법",en:"there is no way it is N",vi:"không thể nào là N",mn:"N байх учиргүй",ex:"이렇게 싼 가방이 진짜일 리가 없어요.",desc:"그렇게 될 이유나 근거가 없다는 뜻이에요."},
+{w:"N인 셈이다",pos:"문법",en:"amounts to; is as good as",vi:"coi như là",mn:"... гэсэн үг",ex:"매일 가니까 그 식당은 우리 집인 셈이에요.",desc:"따져 보면 결국 같다고 말할 때 사용해요."},
+{w:"N이나 마찬가지이다",pos:"문법",en:"the same as; as good as",vi:"cũng như; chẳng khác gì",mn:"...-тай адил",ex:"이 옷은 새것이나 마찬가지예요.",desc:"앞의 것과 상황이나 상태가 같다는 뜻이에요."},
+{w:"V-기 나름이다",pos:"문법",en:"depends on how one does it",vi:"tùy thuộc vào cách làm",mn:"хэрхэн хийхээс шалтгаална",ex:"공부는 하기 나름이에요.",desc:"어떻게 하느냐에 따라 결과가 달라진다는 뜻이에요."},
+{w:"V-기에 달려 있다",pos:"문법",en:"depends on whether/how",vi:"phụ thuộc vào việc",mn:"...-аас хамаарна",ex:"성공은 노력하기에 달려 있어요.",desc:"결과가 앞의 행동을 어떻게 하느냐에 달려 있다는 뜻이에요."},
+{w:"A/V-(으)ㄹ 만하다",pos:"문법",en:"worth doing; reasonable to",vi:"đáng để",mn:"хийхэд үнэ цэнтэй",ex:"이 책은 읽을 만해요.",desc:"그럴 가치가 있거나 그 정도로 충분할 때 사용해요."},
+{w:"A/V-(으)ㄹ 수도 있다",pos:"문법",en:"may; could also happen",vi:"cũng có thể",mn:"... байж магадгүй",ex:"내일은 비가 올 수도 있어요.",desc:"그런 경우도 생길 수 있다는 가능성을 말해요."}
+];
+const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];
+let level="all",flashIndex=0,flashPool=all,questions=[],answers=[],graded=false;
+const $=id=>document.getElementById(id);
+function renderList(){const q=$("search").value.trim().toLowerCase();const data=all.filter(x=>(level==="all"||x.type===level)&&[x.w,x.en,x.vi,x.mn,x.pos].join(" ").toLowerCase().includes(q));$("count").textContent="자료 "+data.length+"개";$("wordList").innerHTML=data.map(x=>'<article class="word"><span class="tag">'+(x.type==="grammar"?"문법":"어휘")+" · "+x.pos+'</span><h3>'+x.w+'</h3><p><span class="lang">English</span> · '+x.en+'</p><p><span class="lang">Tiếng Việt</span> · '+x.vi+'</p><p><span class="lang">Монгол</span> · '+x.mn+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<p class="example">예문 · '+x.ex+'</p></article>').join("")||'<p>검색 결과가 없어요.</p>'}
+function setView(v){["list","flash","test"].forEach(k=>$(k+"View").classList.toggle("hidden",k!==v));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="flash")setupFlash();if(v==="test")setupTest()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.view));$("search").addEventListener("input",renderList);
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll(".filter").forEach(z=>z.classList.toggle("active",z===b));renderList()});
+function setupFlash(){flashPool=all.filter(x=>level==="all"||level===x.type);if(!flashPool.length)flashPool=all;flashIndex=0;showFlash()}
+function showFlash(){const x=flashPool[flashIndex];$("flashCount").textContent=(flashIndex+1)+" / "+flashPool.length;$("flashTag").textContent=x.type==="grammar"?"문법":"어휘";$("flashWord").textContent=x.w;$("flashMeaning").innerHTML='<p>English · '+x.en+'</p><p>Tiếng Việt · '+x.vi+'</p><p>Монгол · '+x.mn+'</p><p>'+x.ex+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'');$("flashMeaning").classList.add("hidden");$("reveal").classList.remove("hidden")}
+$("reveal").onclick=()=>{$("flashMeaning").classList.remove("hidden");$("reveal").classList.add("hidden")};$("prevCard").onclick=()=>{flashIndex=(flashIndex-1+flashPool.length)%flashPool.length;showFlash()};$("nextCard").onclick=()=>{flashIndex=(flashIndex+1)%flashPool.length;showFlash()};
+function setupTest(){const pool=all.filter(x=>level==="all"||x.type===level);questions=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));answers=Array(questions.length).fill(null);graded=false;$("testResult").textContent="";$("retryTest").classList.add("hidden");$("submitTest").classList.remove("hidden");$("testProgress").textContent=questions.length+"문항";$("testArea").innerHTML=questions.map((x,i)=>{const options=[x.en,x.vi,x.mn,"뜻을 모름"].sort(()=>Math.random()-.5);return '<div class="testq"><b>문제 '+(i+1)+'. '+x.w+'의 뜻은?</b>'+options.map(op=>'<button class="choice" data-q="'+i+'" data-v="'+encodeURIComponent(op)+'">'+op+'</button>').join("")+'</div>'}).join("");$("testArea").dataset.correct=JSON.stringify(questions.map(x=>x.en))}
+$("testArea").addEventListener("click",e=>{const b=e.target.closest(".choice");if(!b||graded)return;const i=Number(b.dataset.q);answers[i]=decodeURIComponent(b.dataset.v);document.querySelectorAll('.choice[data-q="'+i+'"]').forEach(z=>z.classList.toggle("selected",z===b))});
+$("submitTest").onclick=()=>{if(graded)return;const key=JSON.parse($("testArea").dataset.correct);let score=0;questions.forEach((x,i)=>{if(answers[i]===x.en)score++;});graded=true;$("testResult").textContent="결과 "+score+" / "+questions.length+"점";$("testArea").innerHTML=questions.map((x,i)=>'<div class="testq"><b>'+x.w+'</b><p>English · '+x.en+'</p><p>Tiếng Việt · '+x.vi+'</p><p>Монгол · '+x.mn+'</p></div>').join("");$("submitTest").classList.add("hidden");$("retryTest").classList.remove("hidden")};
+$("retryTest").onclick=setupTest;
+renderList();
+</script></body></html>
