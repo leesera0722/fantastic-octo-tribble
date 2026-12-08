@@ -8,7 +8,7 @@
 .tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tab,.filter,button{font:inherit;border:0;border-radius:12px;padding:11px 14px;font-weight:750;cursor:pointer}.tab{background:#f8edf1;color:var(--deep)}.tab.active,.primary{background:var(--pink);color:#fff}.filter{background:#f7f4ff;color:#625c85}.filter.active{background:#626bc5;color:#fff}
 .search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;font:inherit;margin:12px 0;outline-color:var(--pink)}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px;margin:8px 2px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.word{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fffafd;min-width:0}.word h3{margin:0 0 7px;color:var(--deep);font-size:18px}.word p{margin:5px 0;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.word .example{color:#655b61;background:#fff;padding:9px;border-radius:10px;margin-top:9px}.tag{font-size:11px;background:#f3eaf8;color:#74558b;border-radius:20px;padding:4px 8px;display:inline-block;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.word{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fffafd;min-width:0}.word h3{margin:0 0 7px;color:var(--deep);font-size:18px}.word p{margin:5px 0;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.word .example{color:#655b61;background:#fff;padding:9px;border-radius:10px;margin-top:9px}.example mark{color:#e32636;background:transparent;font-weight:900}.tag{font-size:11px;background:#f3eaf8;color:#74558b;border-radius:20px;padding:4px 8px;display:inline-block;margin-bottom:7px}
 .lang{font-size:12px;color:#786d74;font-weight:700}.hidden{display:none!important}.primary{padding:13px 17px}.secondary{background:#fff4f7;color:var(--deep);border:1px solid var(--line)}.flash{max-width:560px;margin:15px auto;text-align:center;padding:28px 18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#fffafd,#f8f6ff);min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}.flash h2{font-size:30px;margin:6px}.flash .meaning{line-height:1.7;color:#655b61}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.testq{padding:14px;border:1px solid var(--line);border-radius:15px;margin:10px 0}.choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);margin:7px 0;padding:12px;border-radius:11px;font-weight:500}.choice.selected{border-color:var(--pink);background:var(--pale)}.result{text-align:center;color:var(--deep);font-size:24px;font-weight:900}.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:13px}.head{padding-top:8px}}
 </style></head><body><main class="wrap">
@@ -98,7 +98,50 @@ const grammar=[
 {w:"A/V-(으)ㄹ 만하다",pos:"문법",en:"worth doing; reasonable to",vi:"đáng để",mn:"хийхэд үнэ цэнтэй",ex:"이 책은 읽을 만해요.",desc:"그럴 가치가 있거나 그 정도로 충분할 때 사용해요."},
 {w:"A/V-(으)ㄹ 수도 있다",pos:"문법",en:"may; could also happen",vi:"cũng có thể",mn:"... байж магадгүй",ex:"내일은 비가 올 수도 있어요.",desc:"그런 경우도 생길 수 있다는 가능성을 말해요."}
 ];
+
 const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];
+// 예문 속 학습 목표 어휘·문법만 빨간색으로 강조
+function exampleHtml(x){
+ const grammarPatterns={
+ "A/V-아/어도":/아도|어도|여도/,
+ "N에 비해(서)":/에 비해서?/,
+ "A/V-거든(요)":/거든요?/,
+ "A-(으)ㄴ 편이다 / V-는 편이다":/(?:은|ㄴ|는) 편/,
+ "A/V-(으)ㄹ수록":/(?:을|ㄹ)수록/,
+ "V-고자 / V-기 위해서":/고자|기 위해서/,
+ "V-는 대신에":/는 대신에/,
+ "V-는 바람에":/는 바람에/,
+ "V-자마자":/자마자/,
+ "N일 뿐이다":/일 뿐/,
+ "N이면 좋겠다":/이면 좋겠/,
+ "N일 리가 없다":/일 리가 없/,
+ "N인 셈이다":/인 셈/,
+ "N이나 마찬가지이다":/이나 마찬가지/,
+ "V-기 나름이다":/기 나름/,
+ "V-기에 달려 있다":/기에 달려 있/,
+ "A/V-(으)ㄹ 만하다":/(?:을|ㄹ) 만/,
+ "A/V-(으)ㄹ 수도 있다":/(?:을|ㄹ) 수도/
+ };
+ let re=x.type==="grammar"?grammarPatterns[x.w]:null;
+ if(!re){
+   let stem=x.w.replace(/다$/,"");
+   if(x.w.endsWith("하다")) {
+     const base=x.w.slice(0,-2);
+     re=new RegExp(base+"(?:하|해|했|할|합니|하는|하여)");
+   } else if(x.w==="꺼내다") re=/꺼내|꺼냈/;
+   else if(x.w==="깨지다") re=/깨지|깨졌/;
+   else if(x.w==="몰리다") re=/몰리|몰렸/;
+   else if(x.w==="바래다주다") re=/바래다주|바래다주었/;
+   else if(x.w==="담다") re=/담았|담아|담을|담는/;
+   else if(x.w==="떠오르다") re=/떠올랐|떠오르/;
+   else re=new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g,"\\const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];"));
+ }
+ const match=x.ex.match(re);
+ if(!match) return x.ex;
+ const i=match.index, found=match[0];
+ return x.ex.slice(0,i)+"<mark>"+found+"</mark>"+x.ex.slice(i+found.length);
+}
+
 let level="all",flashIndex=0,flashPool=all,questions=[],answers=[],graded=false,testLang="vi";
 const $=id=>document.getElementById(id);
 function renderList(){const q=$("search").value.trim().toLowerCase();const data=all.filter(x=>(level==="all"||x.type===level)&&[x.w,x.en,x.vi,x.mn,x.pos].join(" ").toLowerCase().includes(q));$("count").textContent="자료 "+data.length+"개";$("wordList").innerHTML=data.map(x=>'<article class="word"><span class="tag">'+(x.type==="grammar"?"문법":"어휘")+" · "+x.pos+'</span><h3>'+x.w+'</h3><p><span class="lang">English</span> · '+x.en+'</p><p><span class="lang">Tiếng Việt</span> · '+x.vi+'</p><p><span class="lang">Монгол</span> · '+x.mn+'</p>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<p class="example">예문 · '+x.ex+'</p></article>').join("")||'<p>검색 결과가 없어요.</p>'}
