@@ -60,16 +60,16 @@ footer{text-align:center;color:#85889b;font-size:12px;margin-top:25px}
   <div class="kicker">세라쌤 TOPIK 특강</div>
   <h1>TOPIK II 실전 퀴즈</h1>
   <p>어휘 · 문법 · 읽기 영역을 확인해 보세요!</p>
-  <div style="display:flex;align-items:center;gap:14px;margin-top:18px;padding:10px 14px;background:#ffffff24;border:1px solid #ffffff55;border-radius:16px"><div style="font-weight:750">세라쌤과 함께하는 TOPIK 관용어 학습 💜</div></div>
+  <div style="display:flex;align-items:center;gap:14px;margin-top:18px;padding:10px 14px;background:#ffffff24;border:1px solid #ffffff55;border-radius:16px"><div style="font-weight:750">세라쌤과 함께하는 TOPIK 관용어·속담 학습 💜</div></div>
   <div class="stats"><span class="pill">총 10문제</span><span class="pill">3~4급 수준</span><span class="pill">정답 확인 및 해설 제공</span></div>
 </header>
 
 <section class="card" id="idiomStudySection">
- <h2 style="margin:0 0 6px;color:var(--primary)">관용어 단어장</h2>
- <p class="small" style="margin:0 0 14px">TOPIK 3~4급에서 자주 만나는 관용 표현 10개를 익혀 보세요.</p>
+ <h2 style="margin:0 0 6px;color:var(--primary)">관용어·속담 단어장</h2>
+ <p class="small" style="margin:0 0 14px">TOPIK 3~4급에서 자주 만나는 관용 표현 10개와 속담 4개를 익혀 보세요.</p>
  <div id="idiomList" style="display:grid;gap:10px"></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-  <button class="primary" type="button" onclick="startIdiomTest()">관용어 테스트 시작</button>
+  <button class="primary" type="button" onclick="startIdiomTest()">관용어·속담 테스트 시작</button>
  </div>
  <div id="idiomTest" style="display:none;margin-top:18px">
   <div id="idiomQuestions"></div>
@@ -205,7 +205,11 @@ const idioms = [
  {word:"한배를 타다",meaning:"같은 처지나 운명에 놓여 함께 행동하게 되다.",example:"우리는 같은 목표를 가진 동료로서 한배를 탔다."},
  {word:"손이 크다",meaning:"씀씀이가 후하거나 음식을 넉넉하게 많이 준비하다.",example:"우리 어머니는 손이 커서 명절마다 음식을 넉넉하게 만드신다."},
  {word:"발 벗고 나서다",meaning:"어떤 일을 적극적으로 돕거나 해결하려고 나서다.",example:"주민들은 마을을 깨끗하게 만들기 위해 발 벗고 나섰다."},
- {word:"가슴이 뭉클하다",meaning:"감동이나 고마움 등으로 마음이 벅차오르다.",example:"졸업식에서 친구들의 편지를 읽으니 가슴이 뭉클했다."}
+ {word:"가슴이 뭉클하다",meaning:"감동이나 고마움 등으로 마음이 벅차오르다.",example:"졸업식에서 친구들의 편지를 읽으니 가슴이 뭉클했다."},
+ {word:"가는 말이 고와야 오는 말이 곱다",type:"속담",meaning:"내가 다른 사람에게 친절하게 말해야 상대도 친절하게 대한다.",example:"서로 기분 좋게 이야기하자. 가는 말이 고와야 오는 말이 곱잖아."},
+ {word:"등잔 밑이 어둡다",type:"속담",meaning:"가까운 곳에서 일어나는 일을 오히려 알기 어렵다.",example:"가족의 고민을 몰랐다니, 등잔 밑이 어둡다더니."},
+ {word:"백지장도 맞들면 낫다",type:"속담",meaning:"아무리 쉬운 일도 함께하면 더 쉽다.",example:"혼자 정리하지 말고 같이 하자. 백지장도 맞들면 낫잖아."},
+ {word:"소 잃고 외양간 고친다",type:"속담",meaning:"일이 잘못된 뒤에야 뒤늦게 해결하려 한다.",example:"시험이 끝난 뒤에 공부를 시작하면 소 잃고 외양간 고치는 셈이다."}
 ];
 const idiomQuiz = [
  {q:"팀원들이 서로 속도를 맞추어 함께 일했다.",a:"발을 맞추다",opts:["발을 맞추다","눈이 높다","입이 무겁다","손이 크다"],why:"‘발을 맞추다’는 서로 행동이나 속도를 조화롭게 맞춘다는 뜻입니다."},
@@ -217,7 +221,11 @@ const idiomQuiz = [
  {q:"두 회사는 새로운 사업을 함께하기로 하고 협력 관계를 맺었다.",a:"손을 잡다",opts:["손을 잡다","입이 무겁다","눈이 높다","마음을 먹다"],why:"‘손을 잡다’는 서로 힘을 합치거나 협력한다는 뜻입니다."},
  {q:"그 사람은 물건을 고를 때 기준이 까다롭고 좋은 것만 찾는다.",a:"눈이 높다",opts:["가슴이 뭉클하다","눈이 높다","발을 맞추다","한배를 타다"],why:"‘눈이 높다’는 선택하거나 평가하는 기준이 높다는 뜻입니다."},
  {q:"우리는 같은 목표를 향해 함께 노력하는 동료가 되었다.",a:"한배를 타다",opts:["귀를 기울이다","손이 크다","한배를 타다","발 벗고 나서다"],why:"‘한배를 타다’는 같은 처지나 운명에 놓여 함께 행동하게 된다는 뜻입니다."},
- {q:"졸업식에서 친구들이 준비한 편지를 읽으니 마음이 벅차고 감동스러웠다.",a:"가슴이 뭉클하다",opts:["입이 무겁다","가슴이 뭉클하다","손을 잡다","눈이 높다"],why:"‘가슴이 뭉클하다’는 감동이나 고마움 등으로 마음이 벅차오른다는 뜻입니다."}
+ {q:"졸업식에서 친구들이 준비한 편지를 읽으니 마음이 벅차고 감동스러웠다.",a:"가슴이 뭉클하다",opts:["입이 무겁다","가슴이 뭉클하다","손을 잡다","눈이 높다"],why:"‘가슴이 뭉클하다’는 감동이나 고마움 등으로 마음이 벅차오른다는 뜻입니다."},
+ {q:"서로 친절하게 말해야 한다는 뜻의 속담은 무엇입니까?",a:"가는 말이 고와야 오는 말이 곱다",opts:["등잔 밑이 어둡다","백지장도 맞들면 낫다","가는 말이 고와야 오는 말이 곱다","소 잃고 외양간 고친다"],why:"‘가는 말이 고와야 오는 말이 곱다’는 내가 친절하게 말해야 상대도 친절하게 대한다는 뜻입니다."},
+ {q:"가까운 곳의 일을 오히려 잘 모른다는 뜻의 속담은 무엇입니까?",a:"등잔 밑이 어둡다",opts:["등잔 밑이 어둡다","소 잃고 외양간 고친다","백지장도 맞들면 낫다","가는 말이 고와야 오는 말이 곱다"],why:"‘등잔 밑이 어둡다’는 가까운 곳에서 일어나는 일을 오히려 알기 어렵다는 뜻입니다."},
+ {q:"함께하면 일이 더 쉽다는 뜻의 속담은 무엇입니까?",a:"백지장도 맞들면 낫다",opts:["등잔 밑이 어둡다","소 잃고 외양간 고친다","백지장도 맞들면 낫다","가는 말이 고와야 오는 말이 곱다"],why:"‘백지장도 맞들면 낫다’는 아무리 쉬운 일도 함께하면 더 쉽다는 뜻입니다."},
+ {q:"일이 잘못된 뒤에야 뒤늦게 해결한다는 뜻의 속담은 무엇입니까?",a:"소 잃고 외양간 고친다",opts:["등잔 밑이 어둡다","소 잃고 외양간 고친다","백지장도 맞들면 낫다","가는 말이 고와야 오는 말이 곱다"],why:"‘소 잃고 외양간 고친다’는 일이 잘못된 뒤에야 뒤늦게 해결하려 한다는 뜻입니다."}
 ];
 let idiomAnswers = Array(idiomQuiz.length).fill(null);
 let idiomGraded = false;
@@ -234,7 +242,7 @@ function renderIdioms(){
   pic.style.cssText='flex:0 0 82px;width:82px;height:76px;border-radius:12px;background-image:url(data:image/webp;base64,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);background-size:500% 200%;background-position:'+((i%5)*25)+'% '+(i<5?0:100)+'%;background-repeat:no-repeat';
 
   const body=document.createElement('div');body.style.minWidth='0';
-  const title=document.createElement('strong');title.style.color='var(--primary)';title.textContent=(i+1)+'. '+item.word;
+  const title=document.createElement('strong');title.style.color='var(--primary)';title.textContent=(i+1)+'. '+(item.type?'['+item.type+'] ':'')+item.word;
   const meaning=document.createElement('div');meaning.style.marginTop='4px';meaning.textContent=item.meaning;
   const example=document.createElement('div');example.className='small';example.style.marginTop='5px';example.textContent='예문: '+item.example;
   body.append(title,meaning,example);card.append(pic,body);list.append(card);
@@ -274,7 +282,7 @@ function gradeIdiomTest(){
   p.textContent='문제 '+(i+1)+': '+(correct?'정답':'오답')+' · 정답: '+item.a+' — '+item.why;
   result.append(p);
  });
- const total=document.createElement('h3');total.style.color='var(--primary)';total.textContent='관용어 테스트 결과: '+score+' / '+idiomQuiz.length+'점';result.prepend(total);
+ const total=document.createElement('h3');total.style.color='var(--primary)';total.textContent='관용어·속담 테스트 결과: '+score+' / '+idiomQuiz.length+'점';result.prepend(total);
  document.getElementById('idiomSubmit').style.display='none';
 }
 renderIdioms();
