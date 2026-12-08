@@ -56,7 +56,7 @@ function loop(t){
  else{let delta=Math.max(0,t-lastFrameTime);remainingMs=Math.max(0,remainingMs-delta);let left=remainingMs;$('timeFill').style.width=(left/gameMs*100)+'%';$('clock').textContent=Math.floor(left/60000).toString().padStart(2,'0')+':'+Math.floor((left%60000)/1000).toString().padStart(2,'0');if(left<=0){endGame('제한 시간이 끝났어!');return}}
  lastFrameTime=t;draw(t);raf=requestAnimationFrame(loop)
 }
-function turn(){if(!active||paused)return;direction*=-1;$('directionLabel').textContent='현재 방향: '+(direction===1?'오른쪽':'왼쪽');$('prompt').textContent='방향을 바꿨어! 이제 오르기를 눌러 봐.'}
+function turn(){if(!active||paused)return;direction*=-1;$('directionLabel').textContent='현재 방향: '+(direction===1?'오른쪽':'왼쪽');move()}
 function move(){
  if(!active||paused)return;ensurePath(floor+20);if(direction!==path[floor]){endGame('방향이 맞지 않아 계단을 놓쳤어!');return}
  floor++;score+=10;stats();$('prompt').textContent='좋아! 다음 하트 계단 방향을 확인해!';ensurePath(floor+20);draw(performance.now());
