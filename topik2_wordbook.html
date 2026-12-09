@@ -51,7 +51,7 @@ function answer(btn,val,correct){
   document.getElementById('feedback').textContent=ok?'정답이에요! 잘했어요 💗':'아쉬워요! 정답은 '+correct+' 이에요.';
   document.getElementById('next').disabled=false;
 }
-function nextQ(){if(!locked)return;idx++;showQuestion()}
-document.getElementById('next').addEventListener('click',nextQ);
+function nextQ(){if(idx<quiz.length){idx++;showQuestion()}}
+document.getElementById('next').onclick=nextQ;
 renderFilters();render();
 </script></body></html>
