@@ -78,6 +78,16 @@ footer{text-align:center;color:#85889b;font-size:12px;margin-top:25px}
  </div>
 </section>
 
+<section class="card" id="categorySection" style="text-align:center">
+ <h2 style="margin:0 0 6px;color:var(--primary)">연습할 영역을 선택해 주세요!</h2>
+ <p class="small" style="margin:0 0 14px">2급과 같은 방식으로 어휘·문법·읽기를 나누어 연습할 수 있어요.</p>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center">
+  <button class="primary" type="button" data-category="vocab">📝 어휘</button>
+  <button class="secondary" type="button" data-category="grammar">✏️ 문법</button>
+  <button class="secondary" type="button" data-category="reading">📖 읽기</button>
+ </div>
+ <p id="categoryCount" class="small" style="margin:12px 0 0"></p>
+</section>
 <div class="progressbox">
   <div style="display:flex;justify-content:space-between;gap:10px"><strong id="progressText">0 / 10 완료</strong><span class="small" id="answeredText">정답을 선택해 주세요.</span></div>
   <div class="progressline"><div class="progressfill" id="progressFill"></div></div>
@@ -96,7 +106,7 @@ footer{text-align:center;color:#85889b;font-size:12px;margin-top:25px}
 <footer>세라쌤 TOPIK II 실전 퀴즈 · 학습용 자료</footer>
 </div>
 <script>
-const questionBank = [
+const allQuestions = [
 {type:"어휘",q:"다음 문장의 빈칸에 들어갈 가장 알맞은 말을 고르십시오. 회의가 길어지는 바람에 약속 장소에 제시간에 ________.",opts:["도착할 수 있었다","도착하지 못했다","도착하고 싶었다","도착한 적이 있다"],a:[1],hint:"회의가 길어져 약속 장소에 제시간에 가지 못한 상황입니다.",why:["제시간에 갈 수 있었다는 뜻으로, 회의가 길어진 상황과 맞지 않습니다.","제시간에 약속 장소에 가지 못했다는 뜻으로 문맥에 알맞습니다.","가고 싶은 마음을 나타내므로 실제 상황을 설명하지 못합니다.","과거의 경험을 나타내므로 문맥에 맞지 않습니다."]},
 {type:"어휘",q:"다음 밑줄 친 표현과 의미가 가장 비슷한 것을 고르십시오.\n그 사람은 어려운 상황에서도 좀처럼 포기하지 않는다.",qHtml:"다음 밑줄 친 표현과 의미가 가장 비슷한 것을 고르십시오.<br>그 사람은 어려운 상황에서도 <u style='text-decoration:underline !important;text-decoration-thickness:3px;text-underline-offset:5px;color:#454da9;background:linear-gradient(transparent 72%,#fff1a8 72%);'>좀처럼 포기하지 않는다</u>.",opts:["쉽게 포기하지 않는다","자주 포기한다","갑자기 포기한다","이미 포기했다"],a:[0],hint:"좀처럼은 어떤 일이 쉽게 일어나지 않을 때 사용하는 표현입니다.",why:["좀처럼 ~않다는 어떤 행동을 쉽게 하지 않는다는 의미입니다.","자주 포기한다는 행동의 빈도가 높다는 뜻으로 반대입니다.","갑자기는 예상하지 못한 순간을 뜻합니다.","이미 포기했다는 과거의 완료된 행동을 나타냅니다."]},
 {type:"문법",q:"다음 빈칸에 들어갈 가장 알맞은 문법을 고르십시오.\n비가 많이 왔________ 경기가 취소되지는 않았다.",opts:["는데도","으니까","으면서","으려고"],a:[0],hint:"앞의 상황과 뒤의 결과가 서로 반대되는 관계입니다.",why:["는데도는 앞의 상황과 반대되는 결과가 나타날 때 사용합니다.","으니까는 이유나 근거를 나타내므로 문맥에 맞지 않습니다.","으면서는 두 동작이나 상태가 동시에 일어남을 나타냅니다.","으려고는 의도나 목적을 나타내므로 문맥에 맞지 않습니다."]},
@@ -131,8 +141,36 @@ const questionBank = [
 {type:"문법",q:"다음 중 문법적으로 가장 자연스러운 문장을 고르십시오.",opts:["회의가 끝나는 대로 결과를 알려 드리겠습니다.","회의가 끝나는 김에 결과를 알려 드리겠습니다만 아직 시작하지 않았습니다.","회의가 끝나도록 결과를 알려 드리겠습니다.","회의가 끝난 탓에 결과를 알려 드리려고 합니다."],a:[0],hint:"-는 대로는 앞의 일이 끝난 직후를 나타낼 수 있습니다.",why:["-는 대로는 앞의 일이 끝나는 즉시 뒤의 일을 한다는 뜻입니다.","-는 김에는 어떤 일을 하는 기회에 다른 일도 한다는 뜻입니다.","-도록은 여기에서 자연스럽지 않습니다.","-는 탓에는 부정적인 결과의 원인을 나타냅니다."]}
 
 ];
+const categoryBanks={
+ vocab:allQuestions.filter(q=>q.type.startsWith("어휘")),
+ grammar:allQuestions.filter(q=>q.type.startsWith("문법")),
+ reading:allQuestions.filter(q=>q.type.startsWith("읽기"))
+};
+let activeCategory="vocab";
+let questionBank=categoryBanks[activeCategory];
 let questions=questionBank.slice(0,10);
 let usedQuestionIndexes=Array.from({length:10},(_,i)=>i);
+
+function selectCategory(category){
+ activeCategory=category;
+ questionBank=categoryBanks[category];
+ questions=questionBank.slice(0,10);
+ usedQuestionIndexes=Array.from({length:questions.length},(_,i)=>i);
+ answers=Array(questions.length).fill(null);submitted=false;
+ document.querySelectorAll("[data-category]").forEach(btn=>{
+  const selected=btn.dataset.category===category;
+  btn.className=selected?"primary":"secondary";
+ });
+ const labels={vocab:"어휘",grammar:"문법",reading:"읽기"};
+ document.getElementById("categoryCount").textContent=labels[category]+" 문제 "+questionBank.length+"개 · 한 세트 10문제";
+ document.getElementById("progressText").textContent="0 / 10 완료";
+ document.getElementById("result").style.display="none";
+ document.getElementById("finishBtn").style.display="inline-block";
+ document.getElementById("resetBtn").style.display="inline-block";
+ render();
+}
+document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>selectCategory(btn.dataset.category)));
+
 function chooseNextRound(){
  let available=questionBank.map((_,i)=>i).filter(i=>!usedQuestionIndexes.includes(i));
  if(available.length<10){usedQuestionIndexes=[];available=questionBank.map((_,i)=>i);}
