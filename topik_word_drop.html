@@ -7,7 +7,7 @@
 <header class="hero"><h1>🌸 단어 낙하 게임</h1><p>Монгол хэл, Tiếng Việt 뜻을 보고 한국어 단어를 입력해 봐!</p></header>
 <section class="panel" id="start">
 <div class="intro"><div class="emoji">🧱⬇️</div><h2>어휘 실력 테스트!</h2><p>몽골어와 베트남어 뜻이 적힌 블록이 내려와.<br>알맞은 한국어 단어를 입력해!<br>블록을 놓치면 생명이 하나 줄어들어.</p></div>
-<div class="levels"><button class="level" onclick="startGame('1~2급')">1~2급<small>초급 어휘</small></button></div>
+<div class="levels"><button class="level" onclick="startGame()">게임 시작<small>쉬운 한국어 단어</small></button></div>
 </section>
 <section class="panel hidden" id="play">
 <div class="game-head"><span class="pill" id="levelLabel">1~2급</span><span>⭐ <b id="score">0</b>점</span><span>❤️ <b id="lives">3</b></span><span><b id="count">1</b>번째</span></div>
@@ -30,7 +30,7 @@ const words={
 let level='',deck=[],idx=0,score=0,lives=3,y=0,last=0,raf=0,speed=0.035,active=false,current=null;
 const $=id=>document.getElementById(id);
 function show(id){['start','play','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function startGame(l){level=l;deck=[...words[l]].sort(()=>Math.random()-.5);idx=0;score=0;lives=3;speed=.007;active=true;$('levelLabel').textContent=l;$('score').textContent=score;$('lives').textContent=lives;show('play');nextWord();$('answer').focus()}
+function startGame(){level='1~2급';deck=[...words[level]].sort(()=>Math.random()-.5);idx=0;score=0;lives=3;speed=.007;active=true;$('levelLabel').textContent='쉬운 단어';$('score').textContent=score;$('lives').textContent=lives;show('play');nextWord();$('answer').focus()}
 function nextWord(){if(!active)return;if(idx>=deck.length){deck=[...words[level]].sort(()=>Math.random()-.5);idx=0}current=deck[idx];$('count').textContent=idx+1;$('block').innerHTML='<span class="meaning">'+current[0]+'</span><span class="translation">🇲🇳 '+current[1]+'</span><span class="translation">🇻🇳 '+current[2]+'</span><small>한국어로 입력하세요</small>';$('message').textContent='';$('message').className='message';$('answer').value='';y=0;last=0;$('block').style.top='0px';if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 function tick(t){if(!active)return;if(!last)last=t;const dt=Math.min(t-last,40);last=t;y+=dt*speed;$('block').style.top=y+'px';const fieldH=$('field').clientHeight,blockH=$('block').offsetHeight;if(y+blockH>=fieldH-15){missWord();return}raf=requestAnimationFrame(tick)}
 function missWord(){if(!active)return;cancelAnimationFrame(raf);lives--;$('lives').textContent=lives;$('message').textContent='놓쳤어! 정답은 “'+current[3]+'”야.';$('message').className='message bad';if(lives<=0){setTimeout(()=>endGame(false),900)}else{idx++;setTimeout(()=>{if(active)nextWord()},950)}}
