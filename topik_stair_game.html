@@ -133,7 +133,7 @@ function moveTo(dir){if(!active||paused)return;direction=dir;$('directionLabel')
 function move(){
  if(!active||paused)return;ensurePath(floor+20);if(direction!==path[floor]){endGame('방향이 맞지 않아 계단을 놓쳤어!');return}
  floor++;score+=10;stats();$('prompt').textContent='좋아! 다음 네모 블록 방향을 확인해!';ensurePath(floor+20);draw(performance.now());
- const target=stages[stageIndex].steps;if(target!==null&&floor>=target){stageComplete();return}if(floor%(mode==='basic'?5:10)===0)openQuiz()
+ const target=stages[stageIndex].steps;if(target!==null&&floor>=target){stageComplete();return}if(mode!=='endless'&&floor%(mode==='basic'?5:10)===0)openQuiz()
 }
 function stageComplete(){
  active=false;paused=true;cancelAnimationFrame(raf);$('stageClear').classList.remove('hidden');
