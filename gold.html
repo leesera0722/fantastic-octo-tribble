@@ -4,40 +4,59 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#fff7e8,#fff0f5 60%,#f1f2ff);font-family:system-ui,'Noto Sans KR',sans-serif;color:#493b36}.wrap{max-width:650px;margin:auto;padding:16px}.hero,.panel{background:#fff;border:1px solid #f0dfc5;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 8px 24px #795b3012}.hero{text-align:center}.hero h1{margin:0;color:#a66a16;font-size:25px}.hero p{margin:7px 0 0;color:#89796b;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fff8e9;border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:#a66a16}.stat span{font-size:11px;color:#88796b}.question{font-size:20px;line-height:1.5;font-weight:900;margin:14px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #eee2d1;background:#fff;border-radius:13px;padding:13px;text-align:left;font-size:15px;font-weight:800;color:#55483e}.answer:disabled{opacity:1}.answer.good{border-color:#69b88a;background:#effaf2}.answer.bad{border-color:#e38b8b;background:#fff1f1}.muted{font-size:12px;color:#97897e}.chests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.chest{border:2px solid #efd7a6;border-radius:17px;background:linear-gradient(#fff9e9,#fff0c9);padding:16px 5px;min-height:112px;font-size:37px}.chest span{display:block;font-size:12px;font-weight:900;color:#91621e;margin-top:5px}.chest:disabled{opacity:.55}.main{width:100%;border:0;border-radius:14px;background:#d89432;color:#fff;padding:14px;font-size:16px;font-weight:900;margin-top:12px}.hidden{display:none!important}.feedback{text-align:center;font-weight:850;line-height:1.6;margin:10px 0}.progress{height:9px;border-radius:20px;background:#f2e9db;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3c35d,#d58a26)}@media(max-width:420px){.wrap{padding:10px}.hero,.panel{padding:14px}.question{font-size:18px}.chest{min-height:100px}}
 </style></head><body><main class="wrap">
 <header class="hero"><h1>🏆 세라쌤 TOPIK 골드 퀘스트</h1><p>문제를 풀고 보물 상자를 열어 금화를 모아 봐! ✨</p></header>
-<section class="panel" id="intro"><h2 style="margin:0 0 8px">🌟 보물 탐험 시작!</h2><p class="muted">정답을 맞히면 보물 상자 3개 중 하나를 선택할 수 있어. 상자를 열 때마다 금화를 얻어! 실제 돈이 아닌 게임 점수야.</p><button class="main" id="start">퀘스트 시작하기 ▶</button></section>
+<section class="panel" id="intro"><h2 style="margin:0 0 8px">🌟 도전할 급수를 선택해 줘!</h2><p class="muted">급수별 새 문제 10개! 어휘·문법·대화·읽기 문제를 풀고 보물 상자를 열어 봐.</p><div class="chests" style="grid-template-columns:repeat(3,1fr)"><button class="main levelBtn" data-level="1" style="margin:0">TOPIK 1급</button><button class="main levelBtn" data-level="2" style="margin:0">TOPIK 2급</button><button class="main levelBtn" data-level="3" style="margin:0">TOPIK 3급</button></div></section>
 <section class="panel hidden" id="play"><div class="stats"><div class="stat"><b id="gold">0</b><span>보유 금화</span></div><div class="stat"><b id="round">1</b><span>문제 번호</span></div><div class="stat"><b id="correct">0</b><span>정답 수</span></div></div><div class="progress" style="margin-top:12px"><i id="bar"></i></div><p class="muted" id="level" style="margin:12px 0 0">TOPIK 1~2급</p><div class="question" id="q"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div>
 <div id="treasure" class="hidden"><h3 style="text-align:center;margin:12px 0 0">🎁 보물 상자 하나를 골라 봐!</h3><div class="chests"><button class="chest" data-chest="0">🧰<span>상자 1</span></button><button class="chest" data-chest="1">🎁<span>상자 2</span></button><button class="chest" data-chest="2">🪙<span>상자 3</span></button></div></div>
 <button class="main hidden" id="next">다음 문제 ▶</button></section>
 <section class="panel hidden" id="finish" style="text-align:center"><div style="font-size:52px">🏆</div><h2>퀘스트 완료!</h2><div style="font-size:34px;font-weight:1000;color:#a66a16" id="total"></div><p class="muted" id="summary"></p><button class="main" id="again">다시 도전하기</button></section>
 </main>
 <script>
-const questions=[
-["‘약속’의 뜻은?","미리 정한 일","갑자기 생긴 일","오래 기다린 일",0,"1~2급"],
-["‘가끔’과 비슷한 말은?","때때로","매일","전혀",0,"1~2급"],
-["‘조용하다’의 반대말은?","시끄럽다","깨끗하다","편리하다",0,"1~2급"],
-["‘도착하다’의 뜻은?","목적지에 이르다","집을 떠나다","물건을 고르다",0,"1~2급"],
-["저는 어제 친구를 _____ 영화를 봤어요.","만나서","만나지만","만나려고",0,"1~2급"],
-["날씨가 _____ 창문을 열었어요.","더워서","덥지만","더우면",0,"1~2급"],
-["‘빌리다’의 뜻은?","남에게서 잠시 받아 쓰다","다른 사람에게 주다","물건을 버리다",0,"1~2급"],
-["시간이 없_____ 택시를 탔어요.","어서","지만","거나",0,"1~2급"],
-["‘불가피하다’의 뜻은?","피할 수 없다","쉽게 바꿀 수 있다","미리 선택할 수 있다",0,"3~4급"],
-["‘상반된 의견’은?","서로 반대되는 의견","비슷한 의견","모두 동의하는 의견",0,"3~4급"],
-["‘고려하다’의 뜻은?","생각하여 판단하다","아무 생각 없이 결정하다","전달하다",0,"3~4급"],
-["‘확보하다’의 뜻은?","필요한 것을 확실히 얻다","가진 것을 버리다","알아보지 못하다",0,"3~4급"],
-["‘실효성’의 뜻은?","실제로 효과가 있는 정도","겉으로 보이는 크기","시작한 시점",0,"3~4급"],
-["‘대책을 마련하다’의 뜻은?","해결 방법을 준비하다","문제를 키우다","모른 척하다",0,"3~4급"],
-["‘기여하다’의 뜻은?","도움이 되거나 이바지하다","방해하다","혼자 결정하다",0,"5~6급"],
-["‘간과하다’의 뜻은?","중요한 점을 놓치고 넘기다","자세히 살펴보다","적극 해결하다",0,"5~6급"],
-["‘상충하다’의 뜻은?","서로 맞지 않고 충돌하다","서로 돕다","같은 방향으로 가다",0,"5~6급"],
-["‘대안을 모색하다’의 뜻은?","다른 해결 방법을 찾다","문제를 그대로 두다","결정을 미루다",0,"5~6급"]
-];
-let list=[],idx=0,gold=0,correct=0,answered=false;
+const bank={
+1:[
+["어휘","다음 중 ‘환영합니다’와 뜻이 비슷한 것은?",["어서 오세요","안녕히 가세요","잘 지내세요","죄송합니다"],0,"‘환영합니다’는 반갑게 맞이한다는 뜻이에요."],
+["어휘","빈칸에 알맞은 말을 고르십시오. 저는 목이 말라서 물을 _____.",["마셨어요","입었어요","탔어요","읽었어요"],0,"물은 ‘마시다’와 함께 써요."],
+["어휘","다음 중 장소를 나타내는 말은 무엇입니까?",["병원","친절하다","천천히","어제"],0,"병원은 사람이 진료를 받는 장소예요."],
+["문법","저는 주말에 친구_____ 영화를 봤어요.",["와","을","에","에서"],0,"함께하는 대상을 나타낼 때 ‘와/과’를 써요."],
+["문법","내일은 시간이 _____ 같이 점심을 먹어요.",["있으면","있지만","있어서요?","있고 나서"],0,"‘-(으)면’은 조건을 나타내요."],
+["문법","가: 지금 뭐 해요? 나: 음악을 _____.",["들어요","들었어요 어제","들을까요 어제","듣고 싶었어요 어제"],0,"지금 하는 일을 묻고 있으므로 현재형이 자연스러워요."],
+["대화","가: 실례합니다. 우체국이 어디에 있어요? 나: _____.",["저기 은행 옆에 있어요","네, 우체국에 갔어요","우체국에서 편지를 써요","어제 문을 닫았어요"],0,"장소를 물었으므로 위치를 알려 주는 대답이 알맞아요."],
+["대화","가: 생일 축하해요! 나: _____.",["고마워요","안녕히 가세요","잘 먹겠습니다","처음 뵙겠습니다"],0,"축하를 받았을 때는 감사 인사를 해요."],
+["읽기","[안내] 오늘 도서관은 내부 공사로 오후 2시에 문을 엽니다. 도서관은 몇 시에 엽니까?",["오전 9시","오후 1시","오후 2시","오후 5시"],2,"안내문에 오후 2시에 문을 연다고 쓰여 있어요."],
+["읽기","민지는 아침마다 빵과 우유를 먹습니다. 그리고 8시에 집에서 나와 학교에 갑니다. 민지는 아침에 무엇을 먹습니까?",["밥과 국","빵과 우유","과일과 물","김밥과 주스"],1,"첫 문장에 아침 식사가 나와 있어요."]
+],
+2:[
+["어휘","빈칸에 알맞은 말을 고르십시오. 기차표를 미리 _____ 두는 것이 좋습니다.",["예약해","초대해","설명해","연습해"],0,"기차표는 미리 ‘예약하다’라고 표현해요."],
+["어휘","‘아깝다’의 뜻으로 알맞은 것은?",["버리거나 쓰기에 조금 아쉽다","매우 편리하고 쉽다","기분이 아주 즐겁다","시간이 충분히 많다"],0,"‘아깝다’는 가치 있는 것을 잃거나 쓰기 아쉬울 때 써요."],
+["어휘","다음 문장의 빈칸에 알맞은 것은? 약속 시간을 _____ 친구에게 사과했습니다.",["잊어버려서","기다리면서","도착하려고","준비하더니"],0,"약속 시간을 잊은 것이 사과한 이유예요."],
+["문법","길이 막히_____ 지하철을 타고 왔어요.",["는 바람에","는데도","으려면","는 대신에"],0,"‘-는 바람에’는 예상하지 못한 일이나 좋지 않은 이유를 나타내요."],
+["문법","한국에 온 지 벌써 1년이 _____.",["되었습니다","하겠습니다","있겠습니다","가겠습니다"],0,"기간이 지난 것을 말할 때 ‘-이/가 되다’를 써요."],
+["문법","시간이 나_____ 이 책을 꼭 읽어 보세요.",["면","지만","다가","도록"],0,"시간이 나는 것을 조건으로 권하고 있어요."],
+["대화","가: 회의 자료를 언제까지 보내 드릴까요? 나: _____.",["오늘 오후까지 부탁드립니다","회의실은 3층입니다","자료가 아주 재미있네요","어제 보내 드렸어요?"],0,"언제까지인지 물었으므로 마감 시간을 답해야 해요."],
+["대화","가: 어제 공연은 어땠어요? 나: _____.",["기대했던 것보다 훨씬 좋았어요","표를 어디에서 사요?","공연장은 저쪽이에요","내일 다시 만나요"],0,"공연에 대한 느낌을 말하는 대답이 알맞아요."],
+["읽기","[모집] 주민센터에서는 초등학생을 대상으로 토요일 오전 10시에 요리 교실을 엽니다. 재료비는 5천 원이며 전화로 신청하면 됩니다. 맞는 것을 고르십시오.",["수업은 일요일에 있습니다","누구나 무료로 참여할 수 있습니다","전화로 신청할 수 있습니다","수업은 오후에 시작합니다"],2,"안내문에 전화 신청이라고 나와 있어요."],
+["읽기","최근에는 자전거로 출퇴근하는 사람이 늘고 있다. 교통비를 아낄 수 있고 운동도 할 수 있기 때문이다. 그러나 안전을 위해 보호 장비를 착용해야 한다. 글의 중심 내용은?",["자전거의 역사","자전거 출퇴근의 장점과 주의점","대중교통 요금 인상","운동 시설 이용 방법"],1,"자전거 출퇴근의 장점과 안전 주의점을 설명하고 있어요."]
+],
+3:[
+["어휘","‘대비하다’와 의미가 가장 가까운 것은?",["미리 준비하다","뒤늦게 후회하다","일부러 피하다","자주 반복하다"],0,"‘대비하다’는 앞으로 일어날 일에 미리 준비한다는 뜻이에요."],
+["어휘","빈칸에 알맞은 말을 고르십시오. 충분한 자료를 _____ 결론을 내리는 것이 바람직하다.",["검토한 뒤","무시한 채","부족한 만큼","반대하는 대신"],0,"자료를 살펴본 다음 결론을 내린다는 흐름이에요."],
+["어휘","‘부담을 덜다’의 의미로 알맞은 것은?",["걱정이나 책임을 줄이다","일을 더 어렵게 만들다","책임을 다른 사람에게 넘기다","새로운 부담을 추가하다"],0,"부담을 덜다는 심리적·경제적 짐을 줄인다는 뜻이에요."],
+["문법","비용이 많이 들_____ 이 사업을 계속 추진하기로 했다.",["는데도","는 바람에","을수록","는 김에"],0,"비용이 많이 드는 상황과 사업을 계속한다는 반대 상황을 연결해요."],
+["문법","자료를 미리 준비해 두었_____ 발표를 원활하게 진행할 수 있었다.",["기 때문에","더라도","는 동안","을 뿐"],0,"자료를 준비한 것이 발표를 원활하게 한 이유예요."],
+["문법","이 문제는 개인의 노력만으로 해결하기 _____ 어렵다.",["에는","도록","다가","만큼"],0,"‘-기에는 어렵다’는 어떤 일을 하기에 조건이나 정도가 적절하지 않음을 나타내요."],
+["대화","가: 이번 제안에 대해 어떻게 생각하십니까? 나: _____.",["실현 가능성을 좀 더 검토할 필요가 있다고 봅니다","회의가 몇 시에 끝납니까?","제안서를 어제 출력했습니다","사무실은 2층으로 옮겼습니다"],0,"제안에 대한 의견을 묻고 있으므로 평가와 의견이 알맞아요."],
+["대화","가: 일정이 변경된 이유를 알 수 있을까요? 나: _____.",["참석자들의 사정으로 날짜를 조정하게 되었습니다","일정표는 책상 위에 있습니다","변경된 내용은 파란색입니다","다음 주에도 날씨가 좋겠습니다"],0,"일정 변경의 이유를 설명하는 대답이에요."],
+["읽기","한 지역 도서관은 이용자의 요구를 반영해 운영 시간을 저녁까지 연장했다. 그 결과 직장인과 학생의 이용률이 높아졌다. 도서관은 앞으로도 이용자 의견을 정기적으로 조사할 계획이다. 글의 내용과 같은 것은?",["도서관은 운영 시간을 줄였다","이용자 의견을 반영해 운영 시간을 연장했다","직장인의 이용률이 낮아졌다","이용자 조사를 중단할 예정이다"],1,"이용자의 요구를 반영해 저녁까지 운영 시간을 늘렸다고 했어요."],
+["읽기","온라인 강의는 장소의 제약 없이 수강할 수 있다는 장점이 있다. 반면 학습자가 스스로 계획을 세우고 실천하지 않으면 학습 효과가 떨어질 수 있다. 따라서 학습 목표를 구체적으로 정하고 진도를 점검하는 습관이 중요하다. 글쓴이의 주장으로 알맞은 것은?",["온라인 강의는 대면 수업보다 항상 효과적이다","온라인 강의에서는 계획을 세울 필요가 없다","온라인 학습에서는 목표 설정과 자기 관리가 중요하다","학습 진도는 확인하지 않는 것이 좋다"],2,"글쓴이는 온라인 학습에서 구체적인 목표와 자기 관리가 중요하다고 강조해요."]
+]
+};
+let level=1,list=[],idx=0,gold=0,correct=0,answered=false;
 const $=id=>document.getElementById(id);
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function start(){list=shuffle(questions).slice(0,10);idx=0;gold=0;correct=0;$('intro').classList.add('hidden');$('finish').classList.add('hidden');$('play').classList.remove('hidden');render()}
-function render(){answered=false;$('round').textContent=idx+1;$('gold').textContent=gold;$('correct').textContent=correct;$('bar').style.width=(idx/10*100)+'%';$('level').textContent='TOPIK '+list[idx][5];$('q').textContent=list[idx][0];$('feedback').textContent='정답을 선택해 봐!';$('treasure').classList.add('hidden');$('next').classList.add('hidden');$('answers').innerHTML='';list[idx].slice(1,4).forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=(i+1)+'. '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)})}
-function choose(i,btn){if(answered)return;answered=true;const right=list[idx][4];document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;if(n===right)b.classList.add('good')});if(i===right){correct++;$('feedback').textContent='정답이야! 🎉 보물 상자를 골라 봐!';$('treasure').classList.remove('hidden')}else{btn.classList.add('bad');$('feedback').textContent='아쉽지만 괜찮아! 정답을 확인하고 다음 문제로 가자.';$('next').classList.remove('hidden')}$('correct').textContent=correct}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(l){level=l;list=shuffle(bank[level]);idx=0;gold=0;correct=0;$('intro').classList.add('hidden');$('finish').classList.add('hidden');$('play').classList.remove('hidden');render()}
+function render(){answered=false;$('round').textContent=idx+1;$('gold').textContent=gold;$('correct').textContent=correct;$('bar').style.width=(idx/10*100)+'%';$('level').textContent='TOPIK '+level+'급 · '+list[idx][0];$('q').textContent=list[idx][1];$('feedback').textContent='정답을 선택해 봐!';$('treasure').classList.add('hidden');$('next').classList.add('hidden');$('answers').innerHTML='';list[idx][2].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=(i+1)+'. '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)})}
+function choose(i,btn){if(answered)return;answered=true;const q=list[idx],right=q[3];document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;if(n===right)b.classList.add('good')});if(i===right){correct++;$('feedback').textContent='정답이야! 🎉 '+q[4]+' 보물 상자를 골라 봐!';$('treasure').classList.remove('hidden')}else{btn.classList.add('bad');$('feedback').textContent='아쉽지만 괜찮아! 정답은 '+(right+1)+'번이야. '+q[4];$('next').classList.remove('hidden')}$('correct').textContent=correct}
 document.querySelectorAll('.chest').forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll('.chest').forEach(x=>x.disabled=true);let prize=[20,40,60,80,100][Math.floor(Math.random()*5)];gold+=prize;$('gold').textContent=gold;$('feedback').textContent='✨ '+prize+' 금화 획득! 지금까지 '+gold+' 금화야!';$('next').classList.remove('hidden')});
-function next(){idx++;if(idx>=list.length){$('play').classList.add('hidden');$('finish').classList.remove('hidden');$('total').textContent=gold+' 금화';$('summary').textContent='10문제 중 '+correct+'문제 정답! 멋지게 도전했어.';return}document.querySelectorAll('.chest').forEach(x=>x.disabled=false);render()}
-$('start').onclick=start;$('again').onclick=start;$('next').onclick=next;
+function next(){idx++;if(idx>=list.length){$('play').classList.add('hidden');$('finish').classList.remove('hidden');$('total').textContent=gold+' 금화';$('summary').textContent='TOPIK '+level+'급 · 10문제 중 '+correct+'문제 정답! 멋지게 도전했어.';return}document.querySelectorAll('.chest').forEach(x=>x.disabled=false);render()}
+document.querySelectorAll('.levelBtn').forEach(b=>b.onclick=()=>start(Number(b.dataset.level)));
+$('next').onclick=next;$('again').onclick=()=>{$('finish').classList.add('hidden');$('intro').classList.remove('hidden')};
 </script></body></html>
