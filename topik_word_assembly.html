@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4f7">
+<title>세라쌤 TOPIK 단어 조립 게임</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px 12px 36px;background:linear-gradient(145deg,#fff4f7,#f1f1ff);font-family:Arial,"Noto Sans KR",sans-serif;color:#382d34}.app{max-width:620px;margin:auto}.head{text-align:center;padding:16px 8px 20px}.head small{color:#b84d72;font-weight:800;letter-spacing:2px}.head h1{font-size:clamp(25px,6vw,34px);margin:9px 0;color:#b84d72}.head p{color:#887b81;line-height:1.6;margin:0}.panel{background:#fff;border:1px solid #f0dce3;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 10px 28px #81536b10}.levels{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pill{background:#fff2f7;color:#a64d73;border:1px solid #f0d3e0;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px}.stats{display:flex;justify-content:space-between;gap:8px;font-weight:850;color:#705866;font-size:14px}.progress{height:9px;background:#f6e5ed;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ef9cbd,#bd6bd1);transition:width .2s}.prompt{text-align:center;padding:18px 8px 10px}.prompt .label{font-size:13px;color:#9b7c8b;font-weight:800}.meaning{font-size:clamp(21px,5vw,27px);font-weight:950;margin:9px 0;color:#49374b}.hint{font-size:13px;color:#998893}.answer{min-height:70px;border:2px dashed #e8bfd0;border-radius:16px;background:#fff9fc;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.slot{width:43px;height:48px;border-radius:11px;background:#fff;border:1px solid #e9cbd8;display:grid;place-items:center;font-size:23px;font-weight:900;color:#a64d73}.slot.filled{background:#ffeaf3;border-style:solid}.tiles{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;min-height:58px;padding:8px 0}.tile{width:52px;height:54px;border:0;border-radius:13px;background:#f0eaff;color:#5f5590;font-size:24px;font-weight:950;box-shadow:0 4px #d4c8eb;cursor:pointer}.tile:disabled{opacity:.25;box-shadow:none;cursor:default}.actions{display:flex;gap:9px;margin-top:12px}.btn{flex:1;border:0;border-radius:13px;padding:14px 10px;font-size:15px;font-weight:900;cursor:pointer}.primary{background:#e9799b;color:white}.secondary{background:#f7edf2;color:#9f5875}.message{text-align:center;min-height:28px;font-weight:800;margin:12px 0 0;color:#8b6578}.message.good{color:#26845d}.message.bad{color:#c05a69}.hidden{display:none!important}.start{text-align:center}.start h2{margin:4px 0 8px}.start p{line-height:1.7;color:#786b75}.wide{width:100%;margin-top:12px}.finish{text-align:center}.big{font-size:48px}.score{font-size:34px;color:#b84d72;font-weight:1000}.back{display:inline-block;margin-top:10px;color:#a85d7b;text-decoration:none;font-weight:800}@media(max-width:420px){.panel{padding:14px}.slot{width:39px;height:45px}.tile{width:47px;height:50px}}
+</style>
+</head>
+<body><main class="app">
+<header class="head"><small>SERA TEACHER · TOPIK I</small><h1>🧩 세라쌤 단어 조립 게임</h1><p>흩어진 글자를 순서대로 눌러<br>TOPIK 1~2급 단어를 완성해 봐요!</p></header>
+<section class="panel start" id="start">
+<div class="levels"><span class="pill">TOPIK 1~2급</span><span class="pill">10문제</span><span class="pill">글자 조립</span></div>
+<h2>단어 조립 챌린지 ✨</h2>
+<p>뜻을 확인하고 흩어진 글자 블록을 차례대로 눌러 단어를 만들어 보세요.<br>정답을 맞히면 다음 문제로 넘어가요!</p>
+<button class="btn primary wide" id="begin">게임 시작하기 ▶</button>
+</section>
+<section class="panel hidden" id="play">
+<div class="stats"><span id="count">문제 1 / 10</span><span id="points">점수 0점</span></div><div class="progress"><i id="bar"></i></div>
+<div class="prompt"><div class="label">이 뜻을 가진 한국어 단어를 만들어 보세요</div><div class="meaning" id="meaning"></div><div class="hint" id="hint">글자 블록을 순서대로 눌러 주세요.</div></div>
+<div class="answer" id="answer"></div><div class="tiles" id="tiles"></div>
+<div class="actions"><button class="btn secondary" id="reset">다시 조립</button><button class="btn primary" id="check">정답 확인</button></div>
+<div class="message" id="message" aria-live="polite"></div>
+<button class="btn primary wide hidden" id="next">다음 문제 →</button>
+</section>
+<section class="panel finish hidden" id="finish"><div class="big">🏆</div><h2>단어 조립 완료!</h2><div class="score" id="finalScore">0점</div><p id="resultText"></p><button class="btn primary wide" id="again">다시 도전하기 ↻</button><a class="back" href="index.html">← 한국어 교실로 돌아가기</a></section>
+</main>
+<script>
+const bank=[
+["학교","학생들이 공부하는 곳"],["도서관","책을 읽거나 빌릴 수 있는 곳"],["약속","미리 정한 일"],["가끔","때때로, 자주가 아닌 경우"],["조용하다","소리가 거의 없고 차분하다"],["도착하다","목적지에 이르다"],["걱정하다","좋지 않은 일이 생길까 마음을 쓰다"],["간식","끼니 사이에 먹는 음식"],["과자","바삭하거나 달콤한 작은 먹거리"],["국수","길고 가는 면으로 만든 음식"],["김치","배추나 무 등을 양념해 담근 음식"],["만두","속을 넣어 빚은 음식"],["반찬","밥과 함께 먹는 음식"],["사탕","달콤한 맛이 나는 작은 간식"],["딸기","빨간색이고 씨가 겉에 있는 과일"],["바나나","길고 노란색인 과일"],["감자","땅속에서 자라는 둥근 채소"],["계란","닭이 낳는 알"],["고기","소고기나 돼지고기처럼 먹는 것"],["생선","물속에 사는 동물로 만든 음식"],["포도","작은 열매가 송이로 열리는 과일"],["과일","사과, 배, 포도 등을 부르는 말"],["식당","음식을 만들어 파는 곳"],["손님","가게나 식당을 찾아오는 사람"],["메뉴","식당에서 고를 수 있는 음식 목록"],["배달","물건이나 음식을 가져다줌"],["음식","사람이 먹는 것"]
+];
+let questions=[],index=0,score=0,selected=[],locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(){questions=shuffle(bank).slice(0,10);index=0;score=0;$('start').classList.add('hidden');$('finish').classList.add('hidden');$('play').classList.remove('hidden');render()}
+function render(){locked=false;selected=[];const item=questions[index];$('count').textContent='문제 '+(index+1)+' / '+questions.length;$('points').textContent='점수 '+score+'점';$('bar').style.width=(index/questions.length*100)+'%';$('meaning').textContent=item[1];$('hint').textContent='글자 '+item[0].length+'개를 순서대로 눌러 주세요.';$('message').textContent='';$('message').className='message';$('next').classList.add('hidden');$('check').classList.remove('hidden');$('answer').innerHTML='';for(let i=0;i<item[0].length;i++){const s=document.createElement('div');s.className='slot';s.dataset.slot=i;s.textContent=' ';$('answer').appendChild(s)}const chars=shuffle([...item[0]]);$('tiles').innerHTML='';chars.forEach((ch,i)=>{const b=document.createElement('button');b.className='tile';b.type='button';b.textContent=ch;b.dataset.char=ch;b.dataset.index=i;b.addEventListener('click',()=>choose(b));$('tiles').appendChild(b)})}
+function choose(btn){if(locked||btn.disabled)return;const slots=[...$('answer').children];const empty=slots.findIndex(s=>!s.dataset.value);if(empty<0)return;slots[empty].textContent=btn.textContent;slots[empty].dataset.value=btn.textContent;slots[empty].dataset.tile=btn.dataset.index;slots[empty].classList.add('filled');btn.disabled=true;selected.push(btn)}
+function reset(){if(locked)return;[...$('answer').children].forEach(s=>{s.textContent=' ';delete s.dataset.value;delete s.dataset.tile;s.classList.remove('filled')});[...$('tiles').children].forEach(b=>b.disabled=false);selected=[];$('message').textContent='글자를 다시 골라 보세요.';$('message').className='message'}
+function check(){if(locked)return;const answer=[...$('answer').children].map(s=>s.dataset.value||'').join('');if(answer.length!==questions[index][0].length){$('message').textContent='글자를 모두 선택해 주세요!';$('message').className='message bad';return}locked=true;const correct=questions[index][0];if(answer===correct){score+=10;$('message').textContent='정답이에요! +10점 🎉';$('message').className='message good'}else{$('message').textContent='아쉬워요! 정답은 「'+correct+'」예요.';$('message').className='message bad'}$('points').textContent='점수 '+score+'점';$('check').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent=index===questions.length-1?'결과 보기 🏆':'다음 문제 →'}
+function next(){if(index<questions.length-1){index++;render()}else{finish()}}
+function finish(){$('play').classList.add('hidden');$('finish').classList.remove('hidden');$('finalScore').textContent=score+'점 / 100점';$('resultText').textContent='10문제 중 '+(score/10)+'문제를 맞혔어요. 다시 도전해서 기록을 높여 보세요!'}
+$('begin').addEventListener('click',startGame);$('reset').addEventListener('click',reset);$('check').addEventListener('click',check);$('next').addEventListener('click',next);$('again').addEventListener('click',startGame);
+</script></body></html>
