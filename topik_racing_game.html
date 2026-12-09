@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>세라쌤 TOPIK 어휘 레이싱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff1f7;color:#49364c;font-family:system-ui,'Noto Sans KR',sans-serif}.app{max-width:540px;margin:auto;padding:12px}.top,.panel{background:white;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px #75445b16}.top{text-align:center}.top h1{margin:0;color:#c34f83;font-size:23px}.top p,.desc{font-size:13px;color:#806d7a;line-height:1.6}.track{background:#4d5363;border-radius:18px;padding:12px 10px;margin:12px 0;position:relative;overflow:hidden}.lane{height:62px;border-bottom:2px dashed #ffffff80;position:relative;display:flex;align-items:center}.lane:last-child{border:0}.car{font-size:32px;position:absolute;left:0;transition:left .45s ease;filter:drop-shadow(0 3px 2px #2225)}.finish{position:absolute;right:8px;top:0;height:100%;border-left:4px solid white;background:repeating-linear-gradient(45deg,#fff 0 7px,#333 7px 14px);width:13px}.stat{display:flex;justify-content:space-between;font-weight:900;font-size:14px}.progress{height:10px;background:#f5dce8;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3a3c2,#d94f8c);transition:width .3s}.q{font-size:19px;font-weight:900;line-height:1.5;margin:16px 0}.answers{display:grid;gap:9px}.answer{border:2px solid #f0dce6;background:#fffafd;border-radius:13px;padding:13px;text-align:left;font-size:15px;font-weight:800;color:#594654}.answer:disabled{opacity:.85}.answer.good{border-color:#62b98a;background:#eaf8ef}.answer.bad{border-color:#e18b8b;background:#fff0f0}.main{width:100%;border:0;border-radius:14px;background:#e65d99;color:white;font-size:17px;font-weight:900;padding:14px;margin-top:12px}.hidden{display:none!important}.feedback{text-align:center;font-size:14px;font-weight:800;min-height:24px;color:#98627d}.result{text-align:center}.result strong{font-size:38px;color:#c34f83}.muted{font-size:12px;color:#988493}
+</style></head><body><main class="app">
+<header class="top"><h1>🏎️ 세라쌤 TOPIK 레이싱</h1><p>정답을 맞히면 내 자동차가 앞으로 쌩쌩 달려가요!<br>10문제를 풀고 결승선에 도착해 봐요 💗</p></header>
+<section class="panel" id="intro"><b>🏁 초급 레이싱 · TOPIK 1~2급</b><p class="desc">문제를 맞히면 내 자동차가 앞으로 이동해요. 틀려도 다시 도전할 수 있지만 상대 자동차가 조금 앞서가요. 총 10문제예요!</p><button class="main" id="start">레이싱 시작 ▶</button></section>
+<section class="panel hidden" id="play"><div class="stat"><span id="round">문제 1 / 10</span><span id="score">점수 0</span></div><div class="track"><div class="lane"><span class="car" id="player">🏎️</span><span class="finish"></span></div><div class="lane"><span class="car" id="rival">🚙</span><span class="finish"></span></div></div><div class="stat"><span>🌸 내 자동차</span><span>💜 친구 자동차</span></div><div class="progress"><i id="progress"></i></div><div class="q" id="question"></div><div class="answers" id="answers"></div><p class="feedback" id="feedback">정답을 골라 출발해 봐!</p></section>
+<section class="panel hidden result" id="result"><div style="font-size:48px">🏆</div><h2 id="resultTitle">레이싱 완료!</h2><strong id="finalScore">0점</strong><p id="resultText" class="desc"></p><button class="main" id="again">다시 달리기 ↻</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const bank=[
+["‘약속’의 뜻은?","미리 정한 일","갑자기 생긴 일","오래 기다린 일","미리 정한 일"],
+["‘가끔’과 비슷한 말은?","때때로","매일","전혀","때때로"],
+["‘조용하다’의 반대말은?","시끄럽다","깨끗하다","편리하다","시끄럽다"],
+["‘도착하다’의 뜻은?","목적지에 이르다","집을 떠나다","물건을 고르다","목적지에 이르다"],
+["‘걱정하다’와 가까운 말은?","염려하다","즐거워하다","만족하다","염려하다"],
+["저는 어제 친구를 _____ 영화를 봤어요.","만나서","만나지만","만나려고","만나서"],
+["날씨가 _____ 창문을 열었어요.","더워서","덥지만","더우면","더워서"],
+["‘주말에 뭐 할 거예요?’에 알맞은 대답은?","친구를 만날 거예요","친구를 만났어요 어제","친구를 만나고 있어요 지금","친구를 만날 거예요"],
+["시간이 없_____ 택시를 탔어요.","어서","지만","거나","어서"],
+["‘빌리다’의 뜻은?","남에게서 잠시 받아 쓰다","다른 사람에게 주다","물건을 버리다","남에게서 잠시 받아 쓰다"],
+["‘아직 숙제를 안 했어요’와 같은 뜻은?","숙제를 끝내지 않았어요","벌써 끝냈어요","할 필요가 없어요","숙제를 끝내지 않았어요"],
+["내일 비가 _____ 우산을 가져가세요.","오니까","오지만","오거나","오니까"],
+["‘여러 가지 중 하나를 선택했어요’의 뜻은?","하나를 골랐어요","하나를 잃었어요","하나를 만들었어요","하나를 골랐어요"],
+["한국에 _____ 한국 음식을 좋아하게 됐어요.","온 후에","오기 전에만","오지 않아서","온 후에"],
+["저는 커피_____ 차를 좋아해요.","보다","부터","까지","보다"],
+["‘입이 무겁다’의 뜻은?","비밀을 잘 지키다","말이 아주 많다","음식을 많이 먹다","비밀을 잘 지키다"],
+["‘귀를 기울이다’와 가까운 말은?","주의 깊게 듣다","큰 소리로 말하다","다른 곳을 보다","주의 깊게 듣다"],
+["‘손이 크다’의 뜻은?","씀씀이가 후하거나 넉넉하게 준비하다","손이 작다","일을 천천히 하다","씀씀이가 후하거나 넉넉하게 준비하다"]
+];
+let questions=[],idx=0,score=0,player=0,rival=0,locked=false;
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){questions=shuffle(bank).slice(0,10);idx=0;score=0;player=0;rival=0;$('intro').classList.add('hidden');$('result').classList.add('hidden');$('play').classList.remove('hidden');draw();updateCars()}
+function draw(){locked=false;const q=questions[idx];$('round').textContent='문제 '+(idx+1)+' / 10';$('score').textContent='점수 '+score;$('question').textContent=q[0];$('feedback').textContent='정답을 골라 출발해 봐!';$('progress').style.width=(idx*10)+'%';$('answers').innerHTML='';shuffle(q.slice(1,4)).concat(q[1]).sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>choose(b,v,q[1]);$('answers').appendChild(b)})}
+function updateCars(){$('player').style.left=player+'%';$('rival').style.left=rival+'%'}
+function choose(btn,v,correct){if(locked)return;locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true);if(v===correct){btn.classList.add('good');score+=10;player=Math.min(86,player+9);$('feedback').textContent='정답! 부릉부릉 앞으로 출발! 🚀'}else{btn.classList.add('bad');document.querySelectorAll('.answer').forEach(b=>{if(b.textContent===correct)b.classList.add('good')});rival=Math.min(86,rival+7);$('feedback').textContent='아깝다! 정답은 “'+correct+'”야. 다음 문제 도전!'}$('score').textContent='점수 '+score;updateCars();setTimeout(()=>{idx++;if(idx>=10)finish();else draw()},1050)}
+function finish(){ $('play').classList.add('hidden');$('result').classList.remove('hidden');$('finalScore').textContent=score+'점';const win=player>=rival;$('resultTitle').textContent=win?'🏆 우승했어요!':'🏁 레이싱 완료!';$('resultText').textContent=win?'멋져요! '+score+'점을 얻고 결승선을 먼저 통과했어요!':'끝까지 달렸어요! 정답을 다시 확인하고 한 번 더 도전해 봐요!';$('progress').style.width='100%'}
+$('start').onclick=start;$('again').onclick=start;
+</script></body></html>
