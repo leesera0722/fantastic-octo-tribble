@@ -118,7 +118,7 @@ function stats(){const stage=stages[stageIndex];$('floor').textContent=stage.ste
 function begin(){beginStage(0)}
 function beginStage(index){
  cancelAnimationFrame(raf);stageIndex=index;mode=stages[index].mode;floor=0;remainingMs=gameMs;quizPos=0;direction=1;
- quizList=(mode==='endless'?[...bank.basic,...bank.mid,...bank.advanced,...bank.idiom]:[...bank[mode]]).sort(()=>Math.random()-.5);
+ quizList=(mode==='endless'?[...bank.basic,...bank.mid,...bank.advanced,...bank.idiom]:[...bank[mode]]).sort((a,b)=>a[0].length-b[0].length);
  makePath();active=true;paused=false;$('setup').classList.add('hidden');$('result').classList.add('hidden');$('stageClear').classList.add('hidden');$('game').classList.remove('hidden');
  $('prompt').textContent=stages[index].name+' 네모 블록 계단을 올라가자!';$('directionLabel').textContent='현재 방향: 오른쪽';$('timeFill').parentElement.style.visibility=mode==='endless'?'hidden':'visible';$('clock').textContent=mode==='endless'?'∞':'02:00';
  stats();lastFrameTime=performance.now();draw();raf=requestAnimationFrame(loop)
