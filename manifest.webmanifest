@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "세라쌤 TOPIK 퀴즈 교실",
+  "short_name": "세라쌤 TOPIK",
+  "description": "단어도 쏙쏙! 문법도 쏙쏙! TOPIK 실력도 쑥쑥!",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff4f7",
+  "theme_color": "#fff4f7",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
