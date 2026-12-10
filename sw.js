@@ -1,11 +1,11 @@
-const CACHE_NAME = "sera-topik-pwa-v2";
+const CACHE_NAME = "sera-topik-pwa-v3";
 const ROOT = new URL("./", self.registration.scope).pathname;
 self.addEventListener("install", event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll([
     ROOT,
     ROOT + "manifest.webmanifest",
-    ROOT + "icon.svg"
+    ROOT + "icon-v3.svg"
   ])).catch(() => {}));
 });
 self.addEventListener("activate", event => {
