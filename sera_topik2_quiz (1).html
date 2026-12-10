@@ -141,6 +141,19 @@ const allQuestions = [
 {type:"문법",q:"다음 중 문법적으로 가장 자연스러운 문장을 고르십시오.",opts:["회의가 끝나는 대로 결과를 알려 드리겠습니다.","회의가 끝나는 김에 결과를 알려 드리겠습니다만 아직 시작하지 않았습니다.","회의가 끝나도록 결과를 알려 드리겠습니다.","회의가 끝난 탓에 결과를 알려 드리려고 합니다."],a:[0],hint:"-는 대로는 앞의 일이 끝난 직후를 나타낼 수 있습니다.",why:["-는 대로는 앞의 일이 끝나는 즉시 뒤의 일을 한다는 뜻입니다.","-는 김에는 어떤 일을 하는 기회에 다른 일도 한다는 뜻입니다.","-도록은 여기에서 자연스럽지 않습니다.","-는 탓에는 부정적인 결과의 원인을 나타냅니다."]}
 
 ];
+// 읽기 영역의 답항은 짧은 문장부터 긴 문장 순으로 정렬하고,
+// 정답 번호와 선택지별 해설도 원래 답항에 맞춰 함께 이동합니다.
+allQuestions.forEach(item=>{
+ if(!item.type.startsWith("읽기")) return;
+ const sorted=item.opts.map((text,index)=>({text,index,why:item.why[index]}))
+  .sort((a,b)=>Array.from(a.text.replace(/\\s/g,"")).length-Array.from(b.text.replace(/\\s/g,"")).length || a.index-b.index);
+ const newIndexByOld=[];
+ sorted.forEach((option,newIndex)=>{newIndexByOld[option.index]=newIndex;});
+ item.opts=sorted.map(option=>option.text);
+ item.why=sorted.map(option=>option.why);
+ item.a=item.a.map(oldIndex=>newIndexByOld[oldIndex]);
+});
+
 const categoryBanks={
  vocab:allQuestions.filter(q=>q.type.startsWith("어휘")),
  grammar:allQuestions.filter(q=>q.type.startsWith("문법")),
