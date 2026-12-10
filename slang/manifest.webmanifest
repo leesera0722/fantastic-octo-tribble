@@ -1,0 +1,20 @@
+{
+  "name": "요즘 뭐야? 신조어 퀴즈",
+  "short_name": "요즘 뭐야?",
+  "description": "요즘 유행하는 신조어를 게임으로 배우는 퀴즈 앱",
+  "lang": "ko-KR",
+  "start_url": "/fantastic-octo-tribble/slang/?source=homescreen",
+  "scope": "/fantastic-octo-tribble/slang/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7ff",
+  "theme_color": "#813de0",
+  "icons": [
+    {
+      "src": "/fantastic-octo-tribble/slang/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
