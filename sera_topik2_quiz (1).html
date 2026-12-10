@@ -146,7 +146,7 @@ const allQuestions = [
 allQuestions.forEach(item=>{
  if(!item.type.startsWith("읽기")) return;
  const sorted=item.opts.map((text,index)=>({text,index,why:item.why[index]}))
-  .sort((a,b)=>Array.from(a.text.replace(/\s/g,"")).length-Array.from(b.text.replace(/\\s/g,"")).length || a.index-b.index);
+  .sort((a,b)=>Array.from(a.text.replace(/\s/g,"")).length-Array.from(b.text.replace(/\s/g,"")).length || a.index-b.index);
  const newIndexByOld=[];
  sorted.forEach((option,newIndex)=>{newIndexByOld[option.index]=newIndex;});
  item.opts=sorted.map(option=>option.text);
