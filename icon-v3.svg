@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0f7"/><stop offset="1" stop-color="#e9eaff"/></linearGradient>
+ <linearGradient id="star" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8db5"/><stop offset="1" stop-color="#e84f89"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="245" r="202" fill="#fff" opacity=".82"/>
+<path d="M256 62 304 158 410 174 333 250 351 360 256 309 161 360 179 250 102 174 208 158Z" fill="#bd7a98" opacity=".18" filter="url(#shadow)" transform="translate(0 9)"/>
+<path d="M256 62 304 158 410 174 333 250 351 360 256 309 161 360 179 250 102 174 208 158Z" fill="url(#star)"/>
+<text x="256" y="242" text-anchor="middle" font-size="48" font-weight="900" font-family="Arial,'Noto Sans KR',sans-serif" fill="#fff" stroke="#fff" stroke-width="1">세라쌤</text>
+<text x="256" y="446" text-anchor="middle" font-size="77" font-weight="900" letter-spacing="1" font-family="Arial,sans-serif" fill="#a94d75">TOPIK</text>
+</svg>
