@@ -39,14 +39,15 @@ function sortOptionsByLength(bank){
 }
 [basicReadingSet,week1GrammarBank,week1VocabBank].forEach(sortOptionsByLength);
 
-let activeCategory="reading";
-let questionBank=readingBank;
-
-let questions=questionBank.slice(0,(activeCategory==="grammar_week1"?15:10));
-let usedQuestionIndexes=Array.from({length:10},(_,i)=>i);
+let activeCategory="reading_week1";
+let questionBank=basicReadingSet;
+const batchSizeFor=()=>activeCategory==="reading_week1"?10:15;
+let questions=questionBank.slice(0,10);
+let usedQuestionIndexes=Array.from({length:questions.length},(_,i)=>i);
 function chooseNextRound(){
  let available=questionBank.map((_,i)=>i).filter(i=>!usedQuestionIndexes.includes(i));
- const batchSize=activeCategory==="grammar_week1"?15:10;\n if(available.length<batchSize){usedQuestionIndexes=[];available=questionBank.map((_,i)=>i);}
+ const batchSize=batchSizeFor();
+ if(available.length<batchSize){usedQuestionIndexes=[];available=questionBank.map((_,i)=>i);}
  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
  const picked=available.slice(0,batchSize);usedQuestionIndexes.push(...picked);
  questions=picked.map(i=>questionBank[i]);current=0;answers=Array(questions.length).fill(null);
@@ -58,7 +59,8 @@ function render(){const q=questions[current];$("count").textContent=(current+1)+
 document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{
  activeCategory=btn.dataset.category;
  questionBank=activeCategory==="reading_week1"?basicReadingSet:activeCategory==="grammar_week1"?week1GrammarBank:week1VocabBank;
- questions=questionBank.slice(0,activeCategory==="reading_week1"?10:15);
+ const n=activeCategory==="reading_week1"?10:15;
+ questions=questionBank.slice(0,n);
  usedQuestionIndexes=Array.from({length:questions.length},(_,i)=>i);
  current=0;
  answers=Array(questions.length).fill(null);
