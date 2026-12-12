@@ -82,9 +82,9 @@ function gradeQuiz(){
   const percent = Math.round(score / questions.length * 100);
   $("comment").textContent = skipped
     ? "답하지 않은 문제 " + skipped + "개는 오답으로 처리했어요."
-    : score >= 9 ? "정말 잘했어요! 읽기 실력이 아주 좋아요. 🎉"
-    : score >= 7 ? "잘했어요! 틀린 문제를 다시 확인해 보세요. 💗"
-    : score >= 5 ? "좋은 출발이에요. 해설을 읽고 다시 도전해 봐요!"
+    : percent >= 90 ? "정말 잘했어요! 실력이 아주 좋아요. 🎉"
+    : percent >= 70 ? "잘했어요! 틀린 문제를 다시 확인해 보세요. 💗"
+    : percent >= 50 ? "좋은 출발이에요. 해설을 읽고 다시 도전해 봐요!"
     : "괜찮아요! 차근차근 읽고 다시 연습해 봐요. 🌱";
   $("reviews").innerHTML = "";
   questions.forEach((q,i)=>{
