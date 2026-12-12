@@ -78,7 +78,8 @@ function gradeQuiz(){
   $("quiz").classList.add("hidden");
   $("result").classList.remove("hidden");
   $("score").textContent = Math.round(score / questions.length * 100) + "점";
-  const skipped = answers.filter(x => x === null).length;\n  const percent = Math.round(score / questions.length * 100);
+  const skipped = answers.filter(x => x === null).length;
+  const percent = Math.round(score / questions.length * 100);
   $("comment").textContent = skipped
     ? "답하지 않은 문제 " + skipped + "개는 오답으로 처리했어요."
     : score >= 9 ? "정말 잘했어요! 읽기 실력이 아주 좋아요. 🎉"
