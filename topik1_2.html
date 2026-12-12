@@ -69,7 +69,9 @@ document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("
  $("begin").textContent=names[activeCategory]+" 연습하기";
 }));
 
-function backToList(){ $("quiz").classList.add("hidden"); $("result").classList.add("hidden"); $("start").classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }\n$("backToList").onclick=backToList; $("resultBackToList").onclick=backToList;\n$("begin").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render()};$("hintBtn").onclick=()=>{$("hintBox").classList.toggle("hidden");$("hintBtn").textContent=$("hintBox").classList.contains("hidden")?"💡 힌트 보기":"힌트 닫기"};$("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(current<questions.length-1){current++;render()}};
+function backToList(){ $("quiz").classList.add("hidden"); $("result").classList.add("hidden"); $("start").classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
+$("backToList").onclick=backToList; $("resultBackToList").onclick=backToList;
+$("begin").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render()};$("hintBtn").onclick=()=>{$("hintBox").classList.toggle("hidden");$("hintBtn").textContent=$("hintBox").classList.contains("hidden")?"💡 힌트 보기":"힌트 닫기"};$("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(current<questions.length-1){current++;render()}};
 function gradeQuiz(){
   let score = 0;
   for(let i=0;i<questions.length;i++){
