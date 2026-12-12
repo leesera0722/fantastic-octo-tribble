@@ -78,7 +78,7 @@ function sortOptionsByLength(bank){
  bank.forEach(item=>{
   const correctText=item.o[item.a];
   const indexed=item.o.map((text,index)=>({text,index}));
-  indexed.sort((a,b)=>a.text.replace(/\\s/g,"").length-b.text.replace(/\\s/g,"").length||a.index-b.index);
+  indexed.sort((a,b)=>a.text.replace(/\s/g,"").length-b.text.replace(/\s/g,"").length||a.index-b.index);
   item.o=indexed.map(x=>x.text);
   item.a=indexed.findIndex(x=>x.text===correctText);
  });
