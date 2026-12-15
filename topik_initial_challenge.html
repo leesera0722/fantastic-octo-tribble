@@ -6,6 +6,7 @@
 <section class="panel intro" id="start"><span class="mini">WEEKLY VOCABULARY MISSION</span><h2>🧠 초성으로 단어 찾기!</h2><p>도전할 급수를 먼저 선택해 주세요.<br>각 단어장에서 어휘를 뽑아 랜덤 10문제를 풀어요.<br><b>정답을 맞히면 1점!</b></p><div class="level-buttons"><button class="level-choice" id="level2Btn">🌱 TOPIK 2급<span>기초 단어장 어휘</span></button><button class="level-choice high" id="level34Btn">🌸 TOPIK 3~4급<span>중급 단어장 어휘</span></button></div></section>
 <section class="panel hidden" id="game"><div class="stats"><span class="pill" id="progress">1 / 10 문제</span><span class="pill" id="score">점수 0</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="clue"><small>🔎 설명을 읽고 단어를 찾아보세요</small><div class="definition" id="definition"></div><div class="initials" id="initials"></div></div><form class="entry" id="answerForm"><input id="answer" autocomplete="off" placeholder="한국어 단어 입력" aria-label="한국어 정답"><button type="submit">확인</button></form><div class="message" id="message" aria-live="polite"></div><div class="actions"><button class="primary hidden" id="nextBtn">다음 문제 →</button></div></section>
 <section class="panel result hidden" id="result"><div class="trophy">🏆</div><h2>초성 챌린지 완료!</h2><strong id="finalScore"></strong><p id="comment"></p><button class="primary" id="retryBtn">다시 도전하기</button></section></main>
+<script src="topik_game_data.js"></script>
 <script>
 const bank=TOPIK_GAME_DATA.initial.mid;
 const bank2=TOPIK_GAME_DATA.initial.basic;
