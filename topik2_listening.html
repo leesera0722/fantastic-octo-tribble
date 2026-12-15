@@ -38,7 +38,7 @@ function speak(t){
  const parts=String(t).split(/\s*\/\s*/).filter(Boolean);
  let delay=0;
  parts.forEach((part,i)=>{
-  const u=new SpeechSynthesisUtterance(part.trim());u.lang="ko-KR";u.rate=.84;
+  const u=new SpeechSynthesisUtterance(part.trim());u.lang="ko-KR";u.rate=.78;
   if(i%2===0){u.pitch=1.18;if(female)u.voice=female;}
   else{u.pitch=.82;if(male)u.voice=male;}
   setTimeout(()=>speechSynthesis.speak(u),delay);delay+=Math.max(900,part.length*105);
