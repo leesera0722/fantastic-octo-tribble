@@ -14,7 +14,7 @@
 </style></head><body><main class="wrap">
 <header class="head"><small>SERA TEACHER · KOREAN CLASS</small><h1>세라쌤 쏙쏙 3~4급 단어장</h1><p>단어를 익히고, 뜻을 확인하고, 실력까지 점검해요 💗</p></header>
 <section class="panel"><div class="tabs"><button class="tab active" data-view="list">📚 단어장</button><button class="tab" data-view="flash">🃏 암기 카드</button><button class="tab" data-view="test">📝 단어 시험</button></div></section>
-<section id="listView" class="panel"><div class="filters" id="weekFilters" style="margin-bottom:12px"><button class="filter active" data-week="all">전체 누적</button><button class="filter" data-week="1">1주차</button></div><div class="filters" id="levels"><button class="filter active" data-level="all">전체</button><button class="filter" data-level="vocab">어휘</button><button class="filter" data-level="grammar">문법</button></div><input id="search" class="search" placeholder="한국어·영어·베트남어로 검색해 보세요"><div class="meta"><span id="count">자료 0개</span><span>한국어 · Tiếng Việt · English · Монгол</span></div><div id="wordList" class="grid"></div></section>
+<section id="listView" class="panel"><div class="filters" id="weekFilters" style="margin-bottom:12px"><button class="filter active" data-week="all">전체 누적</button><button class="filter" data-week="1">1주차</button><button class="filter" data-week="2">2주차 · 일상생활</button></div><div class="filters" id="levels"><button class="filter active" data-level="all">전체</button><button class="filter" data-level="vocab">어휘</button><button class="filter" data-level="grammar">문법</button></div><input id="search" class="search" placeholder="한국어·영어·베트남어로 검색해 보세요"><div class="meta"><span id="count">자료 0개</span><span>한국어 · Tiếng Việt · English · Монгол</span></div><div id="wordList" class="grid"></div></section>
 <section id="flashView" class="panel hidden"><div class="meta"><span id="flashCount">1 / 1</span><span>암기 카드</span></div><div class="flash"><span class="tag" id="flashTag">어휘</span><h2 id="flashWord"></h2><div id="flashMeaning" class="meaning hidden"></div><button class="primary" id="reveal">뜻 확인하기</button></div><div class="actions"><button class="secondary" id="prevCard">← 이전</button><button class="primary" id="nextCard">다음 →</button></div></section>
 <section id="testView" class="panel hidden"><div class="meta"><span>무작위 10문항</span><span id="testProgress">준비 완료</span></div><div class="q-lang"><strong>🌏 퀴즈 언어를 선택하세요</strong><div class="actions"><button class="primary lang-choice" id="quizVi">🇻🇳 베트남어</button><button class="secondary lang-choice" id="quizMn">🇲🇳 몽골어</button></div></div><div class="q" id="testQuestion">시작 버튼을 눌러 주세요.</div><div class="opts" id="testOptions"></div><div class="feedback" id="testFeedback"></div><div class="actions"><button class="secondary" id="restartTest">처음부터 다시</button><button class="primary" id="nextTest" disabled>다음 문제 →</button></div><div id="testResult" class="result"></div></section>
 <p class="note">※ 몽골어 뜻은 현재 일부 항목부터 제공하며, 나머지는 순차적으로 보완할 수 있어요.<br>기존 TOPIK 퀴즈는 첫 화면의 TOPIK 퀴즈 메뉴에서 그대로 이용할 수 있어요.</p>
@@ -100,7 +100,39 @@ const grammar=[
 ];
 
 const all=[...words.map(x=>({...x,type:"vocab"})),...grammar.map(x=>({...x,type:"grammar"}))];
-const weekData=[{week:1,name:"1주차",items:all}];
+const week2Items=[
+{w:"생활비",pos:"명사",en:"living expenses",vi:"chi phí sinh hoạt",mn:"chi phí sinh hoạt",ex:"생활비를 아끼기 위해 점심을 직접 준비해요.",type:"vocab"},
+{w:"절약하다",pos:"동사",en:"to save; to economize",vi:"tiết kiệm",mn:"хэмнэх",ex:"물을 절약하려고 양치할 때 수도꼭지를 잠가요.",type:"vocab"},
+{w:"지출",pos:"명사",en:"expenses; expenditure",vi:"chi tiêu",mn:"зарлага",ex:"이번 달에는 지출이 많았어요.",type:"vocab"},
+{w:"수입",pos:"명사",en:"income",vi:"thu nhập",mn:"орлого",ex:"수입과 지출을 함께 기록하고 있어요.",type:"vocab"},
+{w:"부담스럽다",pos:"형용사",en:"to feel burdensome",vi:"cảm thấy 부담; nặng nề",mn:"дарамттай санагдах",ex:"가격이 너무 비싸서 조금 부담스러워요.",type:"vocab"},
+{w:"여유",pos:"명사",en:"spare time; room; leeway",vi:"thời gian/điều kiện dư dả",mn:"зав, боломж",ex:"오늘은 시간이 조금 여유가 있어요.",type:"vocab"},
+{w:"습관",pos:"명사",en:"habit",vi:"thói quen",mn:"дад гэх",ex:"일찍 자는 습관을 만들고 있어요.",type:"vocab"},
+{w:"규칙적이다",pos:"형용사",en:"regular",vi:"đều đặn",mn:"тогтмол",ex:"건강을 위해 규칙적으로 운동해요.",type:"vocab"},
+{w:"불규칙하다",pos:"형용사",en:"irregular",vi:"không đều đặn",mn:"тогтмол бус",ex:"요즘은 생활 시간이 불규칙해요.",type:"vocab"},
+{w:"미루다",pos:"동사",en:"to put off; postpone",vi:"trì hoãn",mn:"хойшлуулах",ex:"숙제를 내일까지 미루지 마세요.",type:"vocab"},
+{w:"실천하다",pos:"동사",en:"to put into practice",vi:"thực hiện",mn:"хэрэгжүүлэх",ex:"작은 계획부터 실천해 보세요.",type:"vocab"},
+{w:"권하다",pos:"동사",en:"to recommend; advise",vi:"khuyên; giới thiệu",mn:"зөвлөх",ex:"친구가 저에게 이 책을 권했어요.",type:"vocab"},
+{w:"참여하다",pos:"동사",en:"to participate",vi:"tham gia",mn:"оролцох",ex:"많은 학생이 행사에 참여했어요.",type:"vocab"},
+{w:"신청하다",pos:"동사",en:"to apply; sign up",vi:"đăng ký",mn:"бүртгүүлэх",ex:"온라인으로 수업을 신청했어요.",type:"vocab"},
+{w:"취소하다",pos:"동사",en:"to cancel",vi:"hủy",mn:"цуцлах",ex:"갑자기 일이 생겨서 약속을 취소했어요.",type:"vocab"},
+{w:"변경하다",pos:"동사",en:"to change; modify",vi:"thay đổi",mn:"өөрчлөх",ex:"회의 시간을 오후로 변경했어요.",type:"vocab"},
+{w:"이용하다",pos:"동사",en:"to use; make use of",vi:"sử dụng",mn:"ашиглах",ex:"도서관 시설을 자유롭게 이용할 수 있어요.",type:"vocab"},
+{w:"불편을 겪다",pos:"표현",en:"to experience inconvenience",vi:"gặp bất tiện",mn:"тавгүй байдалтай тулгарах",ex:"공사 때문에 주민들이 불편을 겪고 있어요.",type:"vocab"},
+{w:"해결하다",pos:"동사",en:"to solve; resolve",vi:"giải quyết",mn:"шийдвэрлэх",ex:"함께 이야기해서 문제를 해결했어요.",type:"vocab"},
+{w:"문의하다",pos:"동사",en:"to inquire; ask",vi:"hỏi; 문의",mn:"лавлах",ex:"자세한 내용은 안내 데스크에 문의하세요.",type:"vocab"},
+{w:"안내하다",pos:"동사",en:"to guide; inform",vi:"hướng dẫn; thông báo",mn:"мэдээлэх",ex:"직원이 이용 방법을 안내해 주었어요.",type:"vocab"},
+{w:"양해를 구하다",pos:"표현",en:"to ask for understanding",vi:"xin thông cảm",mn:"ойлгож хүлээн авахыг хүсэх",ex:"일정이 바뀌어서 미리 양해를 구했어요.",type:"vocab"},
+{w:"깜빡하다",pos:"동사",en:"to forget momentarily",vi:"lỡ quên",mn:"түр мартчих",ex:"약속 시간을 깜빡해서 늦었어요.",type:"vocab"},
+{w:"챙기다",pos:"동사",en:"to make sure to take; prepare",vi:"chuẩn bị; mang theo",mn:"бэлдэх, авч явах",ex:"외출하기 전에 우산을 챙겼어요.",type:"vocab"},
+{w:"마련하다",pos:"동사",en:"to prepare; arrange",vi:"chuẩn bị; sắp xếp",mn:"бэлтгэх",ex:"손님을 위해 자리를 마련했어요.",type:"vocab"},
+{w:"부족하다",pos:"형용사",en:"to be insufficient; lack",vi:"thiếu",mn:"дутагдалтай",ex:"시간이 부족해서 일을 끝내지 못했어요.",type:"vocab"},
+{w:"충분하다",pos:"형용사",en:"to be sufficient; enough",vi:"đủ",mn:"хангалттай",ex:"하루에 물을 충분히 마시는 것이 좋아요.",type:"vocab"},
+{w:"가능하다",pos:"형용사",en:"to be possible",vi:"có thể",mn:"боломжтой",ex:"오늘 오후에는 방문이 가능해요.",type:"vocab"},
+{w:"번거롭다",pos:"형용사",en:"to be cumbersome; troublesome",vi:"phiền phức",mn:"төвөгтэй",ex:"서류를 여러 번 제출해야 해서 번거로워요.",type:"vocab"},
+{w:"꾸준히",pos:"부사",en:"steadily; consistently",vi:"đều đặn; kiên trì",mn:"тууштай",ex:"매일 꾸준히 복습하는 것이 중요해요.",type:"vocab"}
+];
+const weekData=[{week:1,name:"1주차",items:all},{week:2,name:"2주차 · 일상생활",items:week2Items}];
 let selectedWeek="all";
 function activeItems(){return selectedWeek==="all"?weekData.flatMap(x=>x.items):(weekData.find(x=>String(x.week)===selectedWeek)?.items||[])}
 // 예문 속 학습 목표 어휘·문법만 빨간색으로 강조
