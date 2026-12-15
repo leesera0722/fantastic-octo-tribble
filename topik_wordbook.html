@@ -133,7 +133,7 @@ const week2Items=[
 {w:"꾸준히",pos:"부사",en:"steadily; consistently",vi:"đều đặn; kiên trì",mn:"тууштай",ex:"매일 꾸준히 복습하는 것이 중요해요.",type:"vocab"}
 ];
 const weekData=[{week:1,name:"1주차",items:all},{week:2,name:"2주차 · 일상생활",items:week2Items}];
-let selectedWeek="all";
+let selectedWeek="1";
 function activeItems(){return selectedWeek==="all"?weekData.flatMap(x=>x.items):(weekData.find(x=>String(x.week)===selectedWeek)?.items||[])}
 // 예문 속 학습 목표 어휘·문법만 빨간색으로 강조
 let level="all",flashIndex=0,flashPool=all,questions=[],answers=[],graded=false,testLang="vi";
