@@ -1,4 +1,4 @@
-const CACHE_NAME = "sera-topik-pwa-v19";
+const CACHE_NAME = "sera-topik-pwa-v20";
 const ROOT = new URL("./", self.registration.scope).pathname;
 self.addEventListener("install", event => {
   self.skipWaiting();
