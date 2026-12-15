@@ -1,97 +1,19 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>세라쌤 TOPIK 계단 챌린지</title><style>
 *{box-sizing:border-box}body{margin:0;background:#fff0f6;color:#49364c;font-family:system-ui,'Noto Sans KR',sans-serif;touch-action:manipulation;user-select:none}.app{max-width:520px;margin:auto;padding:10px}.top,.panel{background:#fff;border-radius:19px;padding:13px;margin-bottom:10px;box-shadow:0 4px 18px #75445b18}.top{text-align:center}.top h1{font-size:22px;color:#c34f83;margin:0}.top p{font-size:12px;margin:4px 0 0;color:#806d7a}.modes,.buttons{display:flex;gap:8px}.mode{flex:1;padding:10px 3px;border:2px solid #f0d7e4;background:#fff8fb;border-radius:12px;font-weight:900;color:#76546a}.mode.active{border-color:#e65d99;background:#ffebf3}.main{width:100%;padding:14px;margin-top:12px;border:0;border-radius:13px;background:#e65d99;color:white;font-size:17px;font-weight:900}.desc{font-size:13px;line-height:1.6;color:#786775}.hidden{display:none!important}.stats{display:flex;justify-content:space-between;font-size:14px;font-weight:950;margin-bottom:8px}.scene{border-radius:17px;overflow:hidden;border:1px solid #d9e7f3;background:#bde6ff}.scene canvas{display:block;width:100%;height:auto;aspect-ratio:360/500}.timer{height:9px;background:#f4dce8;border-radius:10px;margin-top:9px;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f29bbd,#e4528c);transform-origin:left}.prompt{text-align:center;font-size:13px;font-weight:850;color:#806a7a;margin:9px 0}.move{flex:1;height:82px;border:0;border-radius:17px;font-size:29px;font-weight:1000;color:#60558c;background:#e8e3fa;box-shadow:0 5px #c9bee7}.move:last-child{background:#ffe0ed;color:#a43f70;box-shadow:0 5px #e6b3cb}.move:active{transform:translateY(3px)}.move small{display:block;font-size:12px}.sub{text-align:center;color:#9a8493;font-size:11px;margin-top:9px}.overlay{position:fixed;inset:0;background:#35263e9c;display:flex;align-items:center;justify-content:center;padding:18px;z-index:8}.dialog{width:min(430px,100%);background:white;border-radius:22px;padding:20px}.dialog h2{margin:0;color:#bd4d7b}.q{font-size:18px;font-weight:900;line-height:1.5;margin:13px 0}.answers{display:grid;gap:8px}.answer{padding:12px;border:1px solid #e8d9e2;background:#fff;border-radius:12px;text-align:left;color:#594654;font-weight:800}.answer.good{background:#e8f8ee;border-color:#6dbb8a}.answer.bad{background:#fff0f0;border-color:#d88}.answer:disabled{opacity:.9}.small{width:100%;border:0;border-radius:12px;background:#e65d99;color:#fff;font-weight:900;font-size:16px;padding:12px;margin-top:8px}.scorebig{text-align:center;font-size:40px;font-weight:1000;color:#bd4d7b}.muted{font-size:12px;color:#907e8b}
 </style></head><body><main class="app"><header class="top"><h1>🪜 세라쌤 TOPIK 계단 챌린지</h1><p>방향전환으로 방향을 맞추고 오르기! 세라쌤과 친구들이 응원할게 💗</p></header>
-<section class="panel" id="setup"><b>스테이지 도전 순서</b><div class="desc" style="margin-top:9px"><b>① TOPIK 1~2급</b> · 50계단<br><b>② TOPIK 3~4급</b> · 40계단<br><b>③ TOPIK 5~6급</b> · 50계단<br><b>④ 무한계단</b> · 끝없이 도전!</div><p class="desc">왼쪽 또는 오른쪽 버튼을 눌러 한 계단씩 올라가 봐! 10계단마다 퀴즈가 나와. 각 스테이지를 클리어하면 다음 단계로 자동 연결돼. 관용어 문제도 퀴즈에 섞여 나와.</p><button class="main" id="start">도전 시작 ▶</button></section>
+<section class="panel" id="setup"><b>스테이지 도전 순서</b><div class="desc" style="margin-top:9px"><b>① TOPIK 2급</b> · 50계단<br><b>② TOPIK 3~4급</b> · 40계단<br><b>③ 무한계단</b> · 누적 어휘·문법 종합 퀴즈</div><p class="desc">왼쪽 또는 오른쪽 버튼으로 계단을 올라가 봐! 2급은 단어장 어휘, 3~4급은 단어장 어휘와 문법에서 퀴즈가 출제돼.</p><button class="main" id="start">도전 시작 ▶</button></section>
 <section class="panel hidden" id="game"><div class="stats"><span id="floor">계단 0</span><span id="score">점수 0</span><span id="best">최고 0</span><span id="clock">02:00</span></div><div class="scene"><canvas id="cv" width="360" height="500"></canvas></div><div class="timer"><i id="timeFill"></i></div><div class="prompt" id="prompt">다음 네모 블록 방향을 확인해!</div><div class="buttons"><button class="move" id="left">⬅️<small>왼쪽</small></button><button class="move" id="right">➡️<small>오른쪽</small></button></div><div class="sub" id="directionLabel">이동할 방향을 선택해!</div></section>
 <section class="panel hidden" id="result"><div class="scorebig">🏆</div><h2 style="text-align:center;margin:0">도전 종료!</h2><div class="scorebig" id="finalFloor">0</div><p class="prompt" id="finalText"></p><button class="main" id="retry">처음부터 다시 도전</button></section></main>
 <div class="overlay hidden" id="stageClear" style="z-index:10"><div class="dialog" style="text-align:center"><div class="scorebig">🎉</div><h2 id="clearTitle">스테이지 클리어!</h2><p class="prompt" id="clearText"></p><button class="small" id="continueStage">다음 단계로 계속하기 ▶</button></div></div>
 <div class="overlay hidden" id="quiz"><div class="dialog"><div class="muted" id="quizType">TOPIK 중간 퀴즈</div><h2>계단 중간 시험! ✏️</h2><div class="q" id="question"></div><div class="answers" id="answers"></div><p class="muted" id="feedback">정답을 고르면 계속 올라갈 수 있어!</p></div></div>
+<script src="topik_game_data.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
-const bank={
-basic:[
-["‘약속’의 뜻은?","미리 정한 일","갑자기 생긴 일","오래 기다린 일","미리 정한 일"],
-["‘가끔’과 비슷한 말은?","때때로","매일","전혀","때때로"],
-["‘조용하다’의 반대말은?","시끄럽다","깨끗하다","편리하다","시끄럽다"],
-["‘도착하다’의 뜻은?","목적지에 이르다","집을 떠나다","물건을 고르다","목적지에 이르다"],
-["‘걱정하다’와 가까운 말은?","염려하다","즐거워하다","만족하다","염려하다"],
-["저는 어제 친구를 _____ 영화를 봤어요.","만나서","만나지만","만나려고","만나서"],
-["날씨가 _____ 창문을 열었어요.","더워서","덥지만","더우면","더워서"],
-["문장이 자연스러운 것은?","저는 한국어를 공부하고 있어요","저는 한국어를 공부해 있어요","저는 한국어를 공부하고 싶었어요 어제","저는 한국어를 공부하고 있어요"],
-["‘주말에 뭐 할 거예요?’에 알맞은 대답은?","친구를 만날 거예요","친구를 만났어요 어제","친구를 만나고 있어요 지금","친구를 만날 거예요"],
-["시간이 없_____ 택시를 탔어요.","어서","지만","거나","어서"],
-["안내문: ‘도서관은 월요일에 쉽니다.’ 알 수 있는 것은?","월요일에는 도서관을 이용할 수 없다","월요일에 문을 연다","매일 쉰다","월요일에는 도서관을 이용할 수 없다"],
-["‘민수 씨는 아침에 운동하고 회사에 갑니다.’ 맞는 것은?","출근 전에 운동한다","저녁에 운동한다","회사에서 운동한다","출근 전에 운동한다"],
-["저는 커피_____ 차를 좋아해요.","보다","부터","까지","보다"],
-["‘아직 숙제를 안 했어요’와 같은 뜻은?","숙제를 끝내지 않았어요","벌써 끝냈어요","할 필요가 없어요","숙제를 끝내지 않았어요"],
-["가: 어디에 가요? 나: _____","은행에 가요","은행이 있어요?","은행을 좋아해요?","은행에 가요"],
-["내일 비가 _____ 우산을 가져가세요.","오니까","오지만","오거나","오니까"],
-["‘빌리다’의 뜻은?","남에게서 잠시 받아 쓰다","다른 사람에게 주다","물건을 버리다","남에게서 잠시 받아 쓰다"],
-["동네 공원에는 운동 기구와 산책로가 있습니다. 중심 내용은?","주민들이 운동하는 장소이다","운동 기구가 없다","주민들이 가지 않는다","주민들이 운동하는 장소이다"],
-["‘여러 가지 중 하나를 선택했어요’의 뜻은?","하나를 골랐어요","하나를 잃었어요","하나를 만들었어요","하나를 골랐어요"],
-["빈칸에 알맞은 것은? 한국에 _____ 한국 음식을 좋아하게 됐어요.","온 후에","오기 전에만","오지 않아서","온 후에"]
-],
-mid:[
-["‘불가피하다’의 뜻은?","피할 수 없다","쉽게 바꿀 수 있다","미리 선택할 수 있다","피할 수 없다"],
-["‘상반된 의견’은?","서로 반대되는 의견","비슷한 의견","모두 동의하는 의견","서로 반대되는 의견"],
-["‘논의를 진전시키다’의 뜻은?","논의를 발전시키다","논의를 취소하다","논의를 숨기다","논의를 발전시키다"],
-["‘유지하다’의 반대 의미는?","중단하다","계속 지키다","이어 가다","중단하다"],
-["‘고려하다’의 뜻은?","생각하여 판단하다","아무 생각 없이 결정하다","전달하다","생각하여 판단하다"],
-["시간이 _____ 미리 출발하는 것이 좋다.","촉박하므로","촉박하더라도","촉박한 반면","촉박하므로"],
-["충분히 연습했_____ 실수할 수 있다.","더라도","느라고","는 바람에","더라도"],
-["문법적으로 알맞은 문장은?","그는 바쁜데도 회의에 참석했다","그는 바쁘는 데도 참석했다","그는 바쁘더라도 어제 참석했다","그는 바쁜데도 회의에 참석했다"],
-["‘-는 반면에’의 기능은?","대조되는 내용을 나타낸다","이유를 나타낸다","목적을 나타낸다","대조되는 내용을 나타낸다"],
-["‘확보하다’의 뜻은?","필요한 것을 확실히 얻다","가진 것을 버리다","알아보지 못하다","필요한 것을 확실히 얻다"],
-["‘문제는 작은 오해에서 비롯되었다’의 뜻은?","작은 오해가 원인이 되었다","작은 오해가 끝났다","오해가 금지되었다","작은 오해가 원인이 되었다"],
-["글의 중심 생각: 대중교통은 교통 혼잡을 줄이고 환경에도 도움이 된다.","대중교통 이용의 장점","자가용의 필요성","교통 혼잡 증가","대중교통 이용의 장점"],
-["온라인 강의는 장소 제약이 적지만 자기 관리가 중요하다. 알 수 있는 것은?","온라인 강의에는 자기 관리가 필요하다","정해진 장소에서만 가능하다","관리가 필요 없다","온라인 강의에는 자기 관리가 필요하다"],
-["결과가 만족스럽지 _____ 다시 검토하겠습니다.","않더라도","않는 대신","않은 채로만","않더라도"],
-["‘실효성’의 뜻은?","실제로 효과가 있는 정도","겉으로 보이는 크기","시작한 시점","실제로 효과가 있는 정도"],
-["‘대책을 마련하다’의 뜻은?","해결 방법을 준비하다","문제를 키우다","모른 척하다","해결 방법을 준비하다"],
-["문장 순서: (가) 그래서 이용자가 늘었다. (나) 최근 기름값이 올랐다.","나-가","가-나","관계없다","나-가"],
-["글쓴이의 태도: 기술은 편리하지만 개인정보 보호 대책도 필요하다.","장점과 주의점을 함께 강조한다","기술을 무조건 반대한다","보호가 필요 없다고 본다","장점과 주의점을 함께 강조한다"],
-["‘참여를 독려하다’의 뜻은?","참여하도록 권하고 북돋우다","참여를 막다","참여를 숨기다","참여하도록 권하고 북돋우다"],
-["‘상황을 개선하다’의 뜻은?","상황을 더 좋게 만들다","상황을 그대로 두다","상황을 악화시키다","상황을 더 좋게 만들다"],
-["그는 경험이 _____ 업무를 빠르게 처리했다.","풍부한 덕분에","풍부하더라도만","풍부한 반면","풍부한 덕분에"]
-],
-idiom:[
-["‘손이 크다’의 뜻은?","씀씀이가 후하거나 넉넉하게 준비하다","손이 크다","일을 천천히 하다","씀씀이가 후하거나 넉넉하게 준비하다"],
-["음식을 넉넉히 준비한 사람에게 알맞은 표현은?","손이 크다","입이 무겁다","귀를 기울이다","손이 크다"],
-["‘귀를 기울이다’와 가까운 것은?","주의 깊게 듣다","큰 소리로 말하다","다른 곳을 보다","주의 깊게 듣다"],
-["설명을 집중해서 듣는 행동은?","귀를 기울이다","발을 맞추다","손을 놓다","귀를 기울이다"],
-["‘발을 맞추다’의 뜻은?","서로 행동이나 속도를 맞추다","혼자 빨리 달리다","신발을 사다","서로 행동이나 속도를 맞추다"],
-["팀원들과 보조를 맞추는 상황은?","발을 맞추다","입이 무겁다","손이 크다","발을 맞추다"],
-["‘입이 무겁다’는 어떤 사람인가요?","비밀을 잘 지키는 사람","말이 많은 사람","음식을 많이 먹는 사람","비밀을 잘 지키는 사람"],
-["친구가 비밀을 지켰어요. 친구를 표현하면?","입이 무겁다","귀가 얇다","발이 넓다","입이 무겁다"],
-["‘귀를 기울이다’를 바르게 사용한 문장은?","아이들의 목소리에 귀를 기울였다","비밀을 지켜 귀를 기울였다","속도를 맞춰 귀를 기울였다","아이들의 목소리에 귀를 기울였다"],
-["‘손이 크다’를 바르게 사용한 문장은?","그분은 손이 커서 음식을 넉넉히 준비한다","손이 커서 비밀을 지킨다","손이 커서 말을 잘 듣는다","그분은 손이 커서 음식을 넉넉히 준비한다"]
-],
-advanced:[
-["‘기여하다’의 뜻은?","도움이 되거나 이바지하다","방해하다","혼자 결정하다","도움이 되거나 이바지하다"],
-["‘확대하다’의 반대말은?","축소하다","넓히다","늘리다","축소하다"],
-["‘일관성’이 있는 태도는?","한결같은 태도","자주 바뀌는 태도","기준이 없는 태도","한결같은 태도"],
-["자료를 검토한 _____ 결론을 내렸다.","후에","탓에","나마","후에"],
-["‘간과하다’의 뜻은?","중요한 점을 대수롭지 않게 여기고 넘기다","자세히 살펴보다","적극 해결하다","중요한 점을 대수롭지 않게 여기고 넘기다"],
-["‘파급 효과’의 뜻은?","어떤 일로 널리 미치는 영향","시작 전 계획","개인의 습관","어떤 일로 널리 미치는 영향"],
-["‘상충하다’의 뜻은?","서로 맞지 않고 충돌하다","서로 돕다","같은 방향으로 가다","서로 맞지 않고 충돌하다"],
-["‘대안을 모색하다’의 뜻은?","다른 해결 방법을 찾다","문제를 그대로 두다","결정을 미루다","다른 해결 방법을 찾다"],
-["‘잠재력’의 뜻은?","드러나지 않은 가능성이나 능력","사라진 능력","현재 결과만","드러나지 않은 가능성이나 능력"],
-["‘이를테면’과 바꾸어 쓸 수 있는 말은?","예를 들면","그렇지만","그 결과","예를 들면"],
-["정책의 취지가 좋아도 실행 가능성이 낮다면 실효성을 _____ 어렵다.","담보하기","유보하기","외면하기","담보하기"],
-["문법적으로 알맞은 문장은?","예상과 달리 결과가 좋게 나왔다","예상과 달라서 결과가 좋게 나오느라고","예상과 달리 결과가 좋게 나오더라도만","예상과 달리 결과가 좋게 나왔다"],
-["‘-기에 망정이지’의 의미는?","다행히 어떤 조건이어서","시작하려고","반대 상황이어서","다행히 어떤 조건이어서"],
-["지역 축제는 관광객 유치와 주민 공동체 강화에 기여한다. 중심 생각은?","지역 축제의 다양한 긍정적 역할","축제 비용만 문제","관광객 감소 원인","지역 축제의 다양한 긍정적 역할"],
-["재택근무는 출퇴근 시간을 줄이지만 업무와 휴식의 경계가 흐려질 수 있다. 추론은?","시간 관리가 중요할 수 있다","출퇴근 시간이 늘어난다","휴식이 항상 보장된다","시간 관리가 중요할 수 있다"],
-["‘비롯되다’의 뜻은?","어떤 일에서 시작되거나 원인이 되다","끝내다","거절하다","어떤 일에서 시작되거나 원인이 되다"],
-["글쓴이 주장: 출처를 확인하고 정보를 비판적으로 판단해야 한다.","정보를 비판적으로 판단해야 한다","정보를 무조건 믿어야 한다","출처 확인은 불필요하다","정보를 비판적으로 판단해야 한다"],
-["‘간주하다’의 뜻은?","어떤 것으로 여기거나 판단하다","완전히 무시하다","새로 만들어 내다","어떤 것으로 여기거나 판단하다"],
-["‘촉진하다’의 뜻은?","일이 잘 진행되도록 돕다","진행을 방해하다","결과를 숨기다","일이 잘 진행되도록 돕다"],
-["‘불가피한 선택’과 뜻이 가까운 것은?","피할 수 없이 해야 하는 선택","여러 선택 중 자유롭게 고른 선택","하지 않아도 되는 선택","피할 수 없이 해야 하는 선택"]
-]}
+const bank=TOPIK_GAME_DATA.stair;
 // 3~4급은 기초 문제를 섞어 부담을 낮추고, 5~6급은 중급 문제를 섞어 난이도를 완만하게 조정합니다.
 bank.mid=[...bank.mid.slice(0,10),...bank.basic.slice(0,10)];
 bank.advanced=[...bank.advanced.slice(0,10),...bank.mid.slice(0,10)];
-const stages=[{mode:'basic',name:'TOPIK 1~2급',steps:50},{mode:'mid',name:'TOPIK 3~4급',steps:40},{mode:'advanced',name:'TOPIK 5~6급',steps:50},{mode:'endless',name:'무한계단',steps:null}];
+const stages=[{mode:'basic',name:'TOPIK 2급',steps:50},{mode:'mid',name:'TOPIK 3~4급',steps:40},{mode:'endless',name:'무한계단',steps:null}];
 let stageIndex=0,mode='basic',floor=0,score=0,best=Number(localStorage.getItem('seraStairBest')||0),path=[],active=false,paused=false,raf=0,remainingMs=120000,gameMs=120000,lastFrameTime=0,quizPos=0,quizList=[],direction=1;
 function ensurePath(upto){while(path.length<=upto)path.push(Math.random()<.5?-1:1)}
 function makePath(){path=[];ensurePath(20)}
@@ -118,7 +40,7 @@ function stats(){const stage=stages[stageIndex];$('floor').textContent=stage.ste
 function begin(){beginStage(0)}
 function beginStage(index){
  cancelAnimationFrame(raf);stageIndex=index;mode=stages[index].mode;floor=0;remainingMs=gameMs;quizPos=0;direction=1;
- quizList=(mode==='endless'?[...bank.basic,...bank.mid,...bank.advanced,...bank.idiom]:[...bank[mode]]).sort((a,b)=>a[0].length-b[0].length);
+ quizList=(mode==='endless'?[...bank.basic,...bank.mid]:[...bank[mode]]).sort((a,b)=>a[0].length-b[0].length);
  makePath();active=true;paused=false;$('setup').classList.add('hidden');$('result').classList.add('hidden');$('stageClear').classList.add('hidden');$('game').classList.remove('hidden');
  $('prompt').textContent=stages[index].name+' 네모 블록 계단을 올라가자!';$('directionLabel').textContent='현재 방향: 오른쪽';$('timeFill').parentElement.style.visibility=mode==='endless'?'hidden':'visible';$('clock').textContent=mode==='endless'?'∞':'02:00';
  stats();lastFrameTime=performance.now();draw();raf=requestAnimationFrame(loop)
@@ -137,10 +59,9 @@ function move(){
 }
 function stageComplete(){
  active=false;paused=true;cancelAnimationFrame(raf);$('stageClear').classList.remove('hidden');
- if(stageIndex===0){$('clearTitle').textContent='🎉 TOPIK 1~2급 클리어!';$('clearText').textContent='50계단을 모두 올랐어! 이제 3~4급 40계단에 도전하자!';$('continueStage').textContent='3~4급 도전하기 ▶'}
- else if(stageIndex===1){$('clearTitle').textContent='🎉 TOPIK 3~4급 클리어!';$('clearText').textContent='40계단 클리어! 이제 5~6급 50계단에 도전하자!';$('continueStage').textContent='5~6급 도전하기 ▶'}
- else{$('clearTitle').textContent='🎉 TOPIK 5~6급 클리어!';$('clearText').textContent='50계단을 모두 올랐어! 이제 마지막 보너스, 무한계단으로 출발!';$('continueStage').textContent='무한계단 시작하기 ∞'}
- const completed=stageIndex,next=Math.min(stageIndex+1,3);
+ if(stageIndex===0){$('clearTitle').textContent='🎉 TOPIK 2급 클리어!';$('clearText').textContent='50계단을 모두 올랐어! 이제 3~4급에 도전하자!';$('continueStage').textContent='3~4급 도전하기 ▶'}
+ else if(stageIndex===1){$('clearTitle').textContent='🎉 TOPIK 3~4급 클리어!';$('clearText').textContent='40계단 클리어! 이제 단어장 종합 무한계단에 도전하자!';$('continueStage').textContent='무한계단 시작하기 ∞'}
+ const completed=stageIndex,next=Math.min(stageIndex+1,2);
  window.setTimeout(()=>{if($('stageClear')&&!$('stageClear').classList.contains('hidden')&&stageIndex===completed)beginStage(next)},2200);
 }
 function openQuiz(){remainingMs=Math.max(0,remainingMs-(performance.now()-lastFrameTime));paused=true;cancelAnimationFrame(raf);$('quiz').classList.remove('hidden');let q=quizList[quizPos++%quizList.length];$('quizType').textContent=(mode==='endless'?'무한계단 종합 퀴즈':stages[stageIndex].name)+' · '+floor+'계단';$('question').textContent=q[0];$('feedback').textContent='문제를 풀고 다시 올라가자!';$('answers').innerHTML='';[q[1],q[2],q[3]].sort(()=>Math.random()-.5).forEach(v=>{let b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>{if(b.disabled)return;document.querySelectorAll('.answer').forEach(x=>{x.disabled=true;if(x.textContent===q[4])x.classList.add('good')});if(v===q[4]){score+=50;$('feedback').textContent='정답! 보너스 50점 🎉'}else{b.classList.add('bad');$('feedback').textContent='정답은 “'+q[4]+'”야. 계속 도전해 보자!'}stats();let go=document.createElement('button');go.className='small';go.textContent='계속하기';go.onclick=()=>{$('quiz').classList.add('hidden');paused=false;lastFrameTime=performance.now();raf=requestAnimationFrame(loop)};$('answers').appendChild(go)};$('answers').appendChild(b)})}
