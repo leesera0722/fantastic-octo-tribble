@@ -132,6 +132,14 @@ const week2Items=[
 {w:"번거롭다",pos:"형용사",en:"to be cumbersome; troublesome",vi:"phiền phức",mn:"төвөгтэй",ex:"서류를 여러 번 제출해야 해서 번거로워요.",type:"vocab"},
 {w:"꾸준히",pos:"부사",en:"steadily; consistently",vi:"đều đặn; kiên trì",mn:"тууштай",ex:"매일 꾸준히 복습하는 것이 중요해요.",type:"vocab"}
 ];
+ {w:"V-기 위해(서)",pos:"문법",en:"in order to; for the purpose of",vi:"để; nhằm",mn:"...хийн тулд",ex:"생활비를 줄이기 위해 불필요한 지출을 확인했어요.",desc:"행동의 목적을 나타내요.",type:"grammar"},
+ {w:"V-아/어 두다",pos:"문법",en:"to do something in advance",vi:"làm sẵn; chuẩn bị trước",mn:"урьдчилан хийж тавих",ex:"필요한 서류를 미리 준비해 두세요.",desc:"나중을 위해 어떤 행동을 미리 해 놓음을 나타내요.",type:"grammar"},
+ {w:"V-아/어 놓다",pos:"문법",en:"to do and leave in that state",vi:"làm sẵn và để nguyên trạng thái",mn:"хийж орхих",ex:"신청서를 작성해 놓았어요.",desc:"행동을 끝낸 뒤 그 결과가 유지됨을 나타내요.",type:"grammar"},
+ {w:"V-(으)ㄹ까 봐",pos:"문법",en:"for fear that; worried that",vi:"lo rằng; sợ rằng",mn:"...вий гэж санаа зовох",ex:"시간이 부족할까 봐 일찍 출발했어요.",desc:"어떤 일이 일어날 것을 걱정함을 나타내요.",type:"grammar"},
+ {w:"V-는 동안",pos:"문법",en:"while; during the time",vi:"trong khi; trong suốt thời gian",mn:"...х хугацаанд",ex:"상담을 받는 동안 궁금한 점을 메모했어요.",desc:"어떤 행동이나 상태가 지속되는 시간을 나타내요.",type:"grammar"},
+ {w:"A/V-(으)ㄹ 정도로",pos:"문법",en:"to the extent that; so...that",vi:"đến mức; tới mức",mn:"...х хэмжээнд",ex:"이번 달에는 지출이 많을 정도로 바빴어요.",desc:"정도나 수준을 나타내요.",type:"grammar"},
+ {w:"V-도록",pos:"문법",en:"so that; in order to",vi:"để; sao cho",mn:"...хаар; ...хын тулд",ex:"실수하지 않도록 신청 내용을 다시 확인하세요.",desc:"어떤 목적이나 결과에 이르도록 함을 나타내요.",type:"grammar"},
+];
 const weekData=[{week:1,name:"1주차",items:all},{week:2,name:"2주차",items:week2Items}];
 let selectedWeek="1";
 function activeItems(){return selectedWeek==="all"?weekData.flatMap(x=>x.items):(weekData.find(x=>String(x.week)===selectedWeek)?.items||[])}
