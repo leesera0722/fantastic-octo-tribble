@@ -40,7 +40,7 @@ function speak(t){
  const voices=synth.getVoices().filter(v=>/^ko([-_]|$)/i.test(v.lang));
  const female=voices.find(v=>/female|woman|여성|유나|수진|민지/i.test(v.name));
  const male=voices.find(v=>/male|man|남성|준우|민수|철수/i.test(v.name)&&(!female||v.name!==female.name));
- const parts=String(t).split(/\\s*\\/\\s*/).map(s=>s.trim()).filter(Boolean);
+ const parts=String(t).split(/\s*\/\s*/).map(s=>s.trim()).filter(Boolean);
  if(!parts.length)return;
  parts.forEach((part,i)=>{
   const u=new SpeechSynthesisUtterance(part);
