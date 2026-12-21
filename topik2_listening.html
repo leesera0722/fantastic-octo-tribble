@@ -59,6 +59,23 @@ if(tab==="grammar"){c.innerHTML='<h2 class="section-title">Section 2. 핵심 문
 if(tab==="listen"){showQuestion();}
 }
 function showQuestion(){const c=$("content"),d=listening[qIndex];c.innerHTML='<div class="quiz-head"><span>Section 3. 실전 듣기 연습</span><span>'+(qIndex+1)+' / 15</span></div><h2 class="section-title">1주차 듣기 실전 테스트</h2><div class="q">'+(qIndex+1)+'. '+d[0]+'</div><div class="dialog"><b>🎧 음성을 듣고 정답을 선택하세요.</b><p class="muted">대본은 문제를 모두 푼 뒤 정답 확인 단계에서 볼 수 있어요.</p><button type="button" class="play" id="playAudio">▶ 대화 듣기</button></div><div class="opts">'+d[2].map((o,i)=>'<button type="button" class="opt '+(answers[qIndex]===i?'sel':'')+'" data-answer="'+i+'">'+(i+1)+'. '+o+'</button>').join("")+'</div><div class="actions"><button type="button" class="secondary" id="prevQ" '+(qIndex===0?'disabled':'')+'>이전</button><button type="button" class="primary" id="nextQ">'+(qIndex===14?'채점하기':'다음 문제')+'</button></div><div id="scoreBox"></div>';}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){e.preventDefault();tab=t.dataset.tab;render();return;}const w=e.target.closest("[data-week]");if(w){e.preventDefault();week=Number(w.dataset.week);render();return;}if(e.target.closest("#goWeek1")){week=1;render();return;}const a=e.target.closest("[data-answer]");if(a){answers[qIndex]=Number(a.dataset.answer);showQuestion();return;}if(e.target.id==="playAudio"){speak(listening[qIndex][1]);}const review=e.target.closest("[data-review-audio]");if(review){speak(listening[Number(review.dataset.reviewAudio)][1]);}if(e.target.id==="prevQ"&&qIndex>0){qIndex--;showQuestion();}if(e.target.id==="nextQ"){if(qIndex<14){qIndex++;showQuestion();}else{const score=answers.reduce((n,a,i)=>n+(a===listening[i][3]?1:0),0);$("content").innerHTML='<div class="result"><h2>🎉 1주차 듣기 결과</h2><div style="font-size:42px;color:var(--gd);font-weight:900">'+score+' / 15</div><p class="muted">정답 '+score+'개 · 오답 '+(15-score)+'개</p><button type="button" class="primary" id="retry">다시 풀기</button><div style="text-align:left;margin-top:18px"><h3>정답 및 해설</h3>'+listening.map((d,i)=>'<div class="grammar"><b>'+(i+1)+'. '+d[2][d[3]]+'</b><p class="muted">선택한 답: '+(answers[i]===null?'미응답':d[2][answers[i]])+'</p><p><b>듣기 대본</b><br>'+d[1]+'</p><button type="button" class="play" data-review-audio="'+i+'">▶ 다시 듣기</button></div>').join("")+'</div></div>';}}if(e.target.id==="retry"){qIndex=0;answers=Array(15).fill(null);showQuestion();}});
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("button");
+ if(!btn)return;
+ if(btn.matches("[data-tab]")){e.preventDefault();tab=btn.dataset.tab;render();return;}
+ if(btn.matches("[data-week]")){e.preventDefault();week=Number(btn.dataset.week);render();return;}
+ if(btn.id==="goWeek1"){week=1;render();return;}
+ if(btn.matches("[data-answer]")){answers[qIndex]=Number(btn.dataset.answer);showQuestion();return;}
+ if(btn.id==="playAudio"){speak(listening[qIndex][1]);return;}
+ if(btn.matches("[data-review-audio]")){speak(listening[Number(btn.dataset.reviewAudio)][1]);return;}
+ if(btn.id==="prevQ"&&qIndex>0){qIndex--;showQuestion();return;}
+ if(btn.id==="nextQ"){
+  if(qIndex<14){qIndex++;showQuestion();return;}
+  const score=answers.reduce((n,a,i)=>n+(a===listening[i][3]?1:0),0);
+  $("content").innerHTML='<div class="result"><h2>🎉 1주차 듣기 결과</h2><div style="font-size:42px;color:var(--gd);font-weight:900">'+score+' / 15</div><p class="muted">정답 '+score+'개 · 오답 '+(15-score)+'개</p><button type="button" class="primary" id="retry">다시 풀기</button><div style="text-align:left;margin-top:18px"><h3>정답 및 해설</h3>'+listening.map((d,i)=>'<div class="grammar"><b>'+(i+1)+'. '+d[2][d[3]]+'</b><p class="muted">선택한 답: '+(answers[i]===null?'미응답':d[2][answers[i]])+'</p><p><b>듣기 대본</b><br>'+d[1]+'</p><button type="button" class="play" data-review-audio="'+i+'">▶ 다시 듣기</button></div>').join("")+'</div></div>';
+  return;
+ }
+ if(btn.id==="retry"){qIndex=0;answers=Array(15).fill(null);showQuestion();return;}
+});
 render();
 </script></body></html>
