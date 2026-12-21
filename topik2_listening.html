@@ -30,18 +30,27 @@ const listening=[
 let tab="vocab",qIndex=0,answers=Array(15).fill(null),week=1;
 const $=id=>document.getElementById(id);
 function speak(t){
- if(!("speechSynthesis" in window)){alert("이 기기에서는 음성 읽기를 지원하지 않아요.");return;}
- speechSynthesis.cancel();
- const voices=speechSynthesis.getVoices().filter(v=>/^ko([-_]|$)/i.test(v.lang));
+ const synth=window.speechSynthesis;
+ if(!synth||typeof SpeechSynthesisUtterance==="undefined"){
+  alert("이 브라우저에서 음성 기능을 사용할 수 없어요. Chrome 브라우저에서 다시 열어 주세요.");
+  return;
+ }
+ synth.cancel();
+ synth.resume();
+ const voices=synth.getVoices().filter(v=>/^ko([-_]|$)/i.test(v.lang));
  const female=voices.find(v=>/female|woman|여성|유나|수진|민지/i.test(v.name));
  const male=voices.find(v=>/male|man|남성|준우|민수|철수/i.test(v.name)&&(!female||v.name!==female.name));
- const parts=String(t).split(/\s*\/\s*/).filter(Boolean);
- let delay=0;
+ const parts=String(t).split(/\\s*\\/\\s*/).map(s=>s.trim()).filter(Boolean);
+ if(!parts.length)return;
  parts.forEach((part,i)=>{
-  const u=new SpeechSynthesisUtterance(part.trim());u.lang="ko-KR";u.rate=.72;
-  if(i%2===0){u.pitch=1.18;if(female)u.voice=female;}
-  else{u.pitch=.82;if(male)u.voice=male;}
-  setTimeout(()=>speechSynthesis.speak(u),delay);delay+=Math.max(900,part.length*105);
+  const u=new SpeechSynthesisUtterance(part);
+  u.lang="ko-KR";
+  u.rate=.82;
+  u.pitch=i%2===0?1.08:.92;
+  const chosen=i%2===0?female:male;
+  if(chosen)u.voice=chosen;
+  u.onerror=event=>console.warn("한국어 음성 재생 오류:",event.error);
+  synth.speak(u);
  });
 }
 function render(){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll("[data-week]").forEach(b=>b.classList.toggle("active",Number(b.dataset.week)===week));const c=$("content");
