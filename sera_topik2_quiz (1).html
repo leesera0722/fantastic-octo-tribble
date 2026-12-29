@@ -358,7 +358,7 @@ function startIdiomTest(){
  idiomQuiz=shuffleIdiom(pool).slice(0,10).map(item=>{
   const wrong=shuffleIdiom(pool.filter(x=>x.word!==item.word)).slice(0,3);
   const choices=shuffleIdiom([item,...wrong]);
-  return {q:'다음 상황에 알맞은 관용어를 고르십시오.\n'+item.example,a:item.word,opts:choices.map(x=>x.word),why:'「'+item.word+'」는 '+item.meaning};
+  return {q:'다음 뜻에 해당하는 관용어를 고르십시오.\n'+item.meaning,a:item.word,opts:choices.map(x=>x.word),why:'「'+item.word+'」는 '+item.meaning};
  });
  idiomAnswers=Array(idiomQuiz.length).fill(null);idiomGraded=false;
  document.getElementById('idiomTest').style.display='block';
