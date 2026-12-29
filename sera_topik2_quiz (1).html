@@ -333,6 +333,17 @@ let idiomQuiz=[];
 let idiomAnswers=[];
 let idiomGraded=false;
 function shuffleIdiom(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// 의미가 가까워 동시에 보기로 나오면 복수 정답처럼 느껴질 수 있는 조합은 오답 후보에서 제외합니다.
+const idiomConfusables = [
+ ["목이 빠지다","손꼽아 기다리다"],
+ ["가슴이 뻥 뚫리다","한숨 돌리다"],
+ ["손을 떼다","발을 끊다"],
+ ["코가 납작해지다","코가 석 자나 빠지다"],
+ ["입이 무겁다","입 밖에 내다"],
+ ["바람을 넣다","비행기를 태우다"],
+ ["눈이 높다","눈이 어둡다"]
+];
+function areIdiomConfusable(a,b){return idiomConfusables.some(pair=>pair.includes(a)&&pair.includes(b));}
 function setIdiomLevel(level){
  currentIdiomLevel=level;
  document.getElementById('beginnerIdiomTab').className=level==='beginner'?'primary':'secondary';
@@ -356,7 +367,8 @@ function renderIdioms(){
 function startIdiomTest(){
  const pool=idiomSets[currentIdiomLevel];
  idiomQuiz=shuffleIdiom(pool).slice(0,10).map(item=>{
-  const wrong=shuffleIdiom(pool.filter(x=>x.word!==item.word)).slice(0,3);
+  const candidates=pool.filter(x=>x.word!==item.word&&!areIdiomConfusable(item.word,x.word));
+  const wrong=shuffleIdiom(candidates).slice(0,3);
   const choices=shuffleIdiom([item,...wrong]);
   return {q:'다음 뜻에 해당하는 관용어를 고르십시오.\n'+item.meaning,a:item.word,opts:choices.map(x=>x.word),why:'「'+item.word+'」는 '+item.meaning};
  });
@@ -369,7 +381,7 @@ function startIdiomTest(){
  idiomQuiz.forEach((item,i)=>{
   const card=document.createElement('div');card.className='card';card.style.boxShadow='none';
   const title=document.createElement('p');title.style.fontWeight='750';title.style.whiteSpace='pre-line';title.textContent='문제 '+(i+1)+'. '+item.q;card.append(title);
-  const orderedOpts=[...item.opts].sort((a,b)=>Array.from(a).length-Array.from(b).length);
+  const orderedOpts=[...item.opts].sort((a,b)=>Array.from(a).length-Array.from(b).length || a.localeCompare(b,'ko'));
   orderedOpts.forEach((opt,j)=>{
    const label=document.createElement('label');label.className='option';label.style.marginBottom='8px';
    const radio=document.createElement('input');radio.type='radio';radio.name='idiomQ'+i;radio.value=opt;
